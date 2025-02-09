@@ -1,5 +1,11 @@
 {
   "users": [
-    { "id": 1, "email": "borjas@mymacewan.ca", "password": "changeme1234" }
+    {
+      "id": 1,
+      "email": "borjas@mymacewan.ca",
+      "password": "changeme1234",
+      "firstName": "Sergei",
+      "lastName": "Borja"
+    }
   ]
 }
