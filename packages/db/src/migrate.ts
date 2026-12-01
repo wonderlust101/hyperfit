@@ -1,0 +1,31 @@
+import { fileURLToPath } from 'node:url';
+import { migrate } from 'drizzle-orm/node-postgres/migrator';
+import { createDb } from '@/client.ts';
+
+export const migrationsFolder = fileURLToPath(new URL('../migrations', import.meta.url));
+
+/** Migrations break in confusing ways through PgBouncer, so only a direct URL is accepted. */
+export function assertDirectUrl(url: string): void {
+  if (new URL(url).hostname.includes('-pooler')) {
+    throw new Error(
+      'DATABASE_URL_DIRECT must be the direct connection string, not the -pooler one',
+    );
+  }
+}
+
+export async function runMigrations(connectionString: string): Promise<void> {
+  assertDirectUrl(connectionString);
+  const { db, pool } = createDb(connectionString);
+  try {
+    await migrate(db, { migrationsFolder });
+  } finally {
+    await pool.end();
+  }
+}
+
+if (import.meta.main) {
+  const url = process.env.DATABASE_URL_DIRECT;
+  if (!url) throw new Error('DATABASE_URL_DIRECT is not set');
+  await runMigrations(url);
+  console.log('Migrations applied');
+}
