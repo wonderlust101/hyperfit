@@ -32,7 +32,10 @@ dist-ssr
 !.env.example
 config.env
 
-# AI and agent tools: local settings, caches, memory (AGENTS.md and CLAUDE.md stay tracked)
+# AI and agent tools: guidance, settings, caches, memory (kept local, not in the repo)
+AGENTS.md
+CLAUDE.md
+.aiignore
 .claude/
 CLAUDE.local.md
 .cursor/

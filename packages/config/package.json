@@ -5,6 +5,11 @@
   "exports": {
     "./tsconfig.base.json": "./tsconfig.base.json",
     "./tsconfig.node.json": "./tsconfig.node.json",
-    "./tsconfig.next.json": "./tsconfig.next.json"
+    "./tsconfig.next.json": "./tsconfig.next.json",
+    "./alias": "./alias.ts"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "typecheck": "tsc"
   }
 }

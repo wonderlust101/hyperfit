@@ -1,0 +1,3 @@
+// Tables arrive with their tickets (HF-44 exercises, HF-31 accounts, ...).
+// Conventions: plural snake_case names, `uuid().primaryKey().default(sql`uuidv7()`)`, timestamptz.
+export {};

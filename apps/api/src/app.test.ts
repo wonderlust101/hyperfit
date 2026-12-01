@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import { test } from 'node:test';
 import { healthResponse } from '@hyperfit/contracts';
-import { createApp } from '#/app.ts';
+import { createApp } from '@/app.ts';
 
 test('GET /health answers ok in the shared contract shape', async (t) => {
   const server = createApp().listen(0);
