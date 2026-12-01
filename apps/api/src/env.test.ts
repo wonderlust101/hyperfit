@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parseEnv } from '#/env.ts';
+import { parseEnv } from '@/env.ts';
 
 test('fills in defaults', () => {
   assert.deepEqual(parseEnv({}), { NODE_ENV: 'development', PORT: 4000 });

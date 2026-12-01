@@ -59,7 +59,7 @@ Settled in HF-17.
 - **API on Node:** no build step. Node 26 strips types natively (`node --watch src/server.ts` in development, `node src/server.ts` in production), so the API uses erasable syntax only (no enums or namespaces) and imports with `.ts` extensions. `tsc` only type-checks
 - **Workspace packages** export their TypeScript source directly; nothing is pre-built
 - **Environment:** each app checks its variables with a Zod schema at start-up and refuses to start if any are wrong. The API loads `.env` with Node's `--env-file-if-exists`; Next.js loads its own and checks it in `instrumentation.ts`
-- **Path aliases:** `#/…` through the `imports` field of each app's `package.json` (works in Node, TypeScript and Next.js without plugins), not `tsconfig` `paths`
+- **Path aliases:** `@/…` maps to the package's own `src/`. TypeScript and Next.js read it from `tsconfig` `paths`; Node only accepts `imports` keys starting with `#`, so Node entry points load a resolve hook with `--import @hyperfit/config/alias`. `packages/contracts` uses relative imports, because Next.js would read `@/` there as the web app's `src/`
 - **Lint and format:** one ESLint flat config and one Prettier config at the root; Next.js and jsx-a11y rules apply to `apps/web` only
 - **Pre-commit hooks:** none. CI is the gate
 - **Dependencies** are pinned exactly (`bunfig.toml`)

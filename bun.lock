@@ -19,12 +19,12 @@
     "apps/api": {
       "name": "@hyperfit/api",
       "dependencies": {
+        "@hyperfit/config": "workspace:*",
         "@hyperfit/contracts": "workspace:*",
         "express": "5.3.0",
         "zod": "4.6.7",
       },
       "devDependencies": {
-        "@hyperfit/config": "workspace:*",
         "@types/express": "5.0.6",
       },
     },
