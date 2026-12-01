@@ -6,16 +6,16 @@ You are the **builder**. Implement tickets end to end, including tests, and hand
 
 ## Where things live
 
-| Source | Contents |
-|------|----------|
+| Source                                                                                | Contents                                                                                        |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [Jira board HF](https://sergeiborja.atlassian.net/jira/software/projects/HF/boards/4) | The work: 14 epics, one ticket per feature or task. **Jira wins** if it disagrees with the repo |
-| [Confluence brief](https://sergeiborja.atlassian.net/wiki/spaces/HGT/overview) | Every decision made before the first ticket, and why |
-| `docs/spec/product-definition.md` | What, who, why |
-| `docs/spec/core-requirements.md` | The MVP by epic, with each ticket's goal and what is already decided |
-| `docs/spec/technical-requirements.md` | Stack, architecture, data rules, testing, delivery, production |
-| `docs/guidance/brand-kit.md` | The brand as it stands today (provisional until HF-23) |
-| `docs/guidance/patterns.md` | UI and UX do's and don'ts |
-| `docs/guidance/accessibility.md` | WCAG 2.2 AA plus the AAA items we hold ourselves to |
+| [Confluence brief](https://sergeiborja.atlassian.net/wiki/spaces/HGT/overview)        | Every decision made before the first ticket, and why                                            |
+| `docs/spec/product-definition.md`                                                     | What, who, why                                                                                  |
+| `docs/spec/core-requirements.md`                                                      | The MVP by epic, with each ticket's goal and what is already decided                            |
+| `docs/spec/technical-requirements.md`                                                 | Stack, architecture, data rules, testing, delivery, production                                  |
+| `docs/guidance/brand-kit.md`                                                          | The brand as it stands today (provisional until HF-23)                                          |
+| `docs/guidance/patterns.md`                                                           | UI and UX do's and don'ts                                                                       |
+| `docs/guidance/accessibility.md`                                                      | WCAG 2.2 AA plus the AAA items we hold ourselves to                                             |
 
 Jira: site `sergeiborja.atlassian.net`, cloudId `98fd60c2-72fd-455f-835d-afeb39bdaed8`, project `HF`.
 
@@ -31,7 +31,7 @@ packages/contracts  Zod schemas → OpenAPI → typed client
 packages/config Shared TS, lint and test config
 ```
 
-Exact package names are settled in HF-17. The school version (`src/`, `server/`, Vite, Redux, SCSS, MongoDB) is **reference only**: read it to answer "how does HyperFit do it today?", never extend, fix or port it.
+Package names, scripts and conventions are in the "Repository layout" section of `docs/spec/technical-requirements.md` (HF-17). The school version (`src/`, `server/`, Vite, Redux, SCSS, MongoDB) is no longer on `development`; it lives on the `v0-school` tag and is **reference only** (`git show v0-school:<path>`): read it to answer "how does HyperFit do it today?", never extend, fix or port it.
 
 **Never print, quote or copy `server/config.env` or `server/Data/users_export.json`.** They hold a leaked credential and plaintext passwords (HF-15).
 

@@ -1,50 +1,16 @@
-# CMPT 315 Project Setup:
+# HyperFit
 
-This is a Vite + React-based web application designed to showcase CMPT 315 Project. It integrates MongoDB for data storage.
+A mobile-first web app for logging strength training: build or copy a routine, log each set as you train, rest on a timer, and watch your history and progress build up.
 
-## Prerequisites
+This is a rebuild of a CMPT 315 school project, whose original lives on the `v0-school` tag. The full README, architecture and decision records come in HF-85.
 
-Ensure you have the following installed on your system:
+## Running it
 
-- [Node.js](https://nodejs.org/) (Latest LTS recommended)
-- [MongoDB](https://www.mongodb.com/try/download/community) (Locally installed or a cloud database like MongoDB Atlas)
-- [Git](https://git-scm.com/)
-
-## Getting Started
-
-### 1. Clone the Repository
-```sh
-git clone https://github.com/Fishington/CMPT315_Gym.git
-cd CMPT315_Gym
-```
-
-### 2. Install Dependencies
-```sh
-npm install
-```
-
-### 3. Setup Environment Variables
-Create a `.env` file in the root directory and add the following:
-```env
-ATLAS_URI= (Find your MongoDB connection string should look like:
-    mongodb+srv://<username>:<password>@cluster0.kocab.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0)
-
-```
-
-### 4. Start MongoDB
+Requires Node 26.14.0 (see `.nvmrc`) and Bun 1.4.5.
 
 ```sh
-cd server
-node server.cjs
+bun install
+bun run dev   # web on http://localhost:3000, API on http://localhost:4000
 ```
 
-### 5. Start the Development Server
-```sh
-npm run dev
-```
-This will start the application in development mode. Open `http://localhost:5173/` in your browser.
-
-
-## License
-This project is licensed under the [GNU GENERAL PUBLIC LICENSE](LICENSE).
-
+Other scripts, all run from the root: `lint`, `format`, `typecheck`, `test`, `build`.
