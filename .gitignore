@@ -28,3 +28,17 @@ dist-ssr
 .env.*
 !.env.example
 config.env
+
+# AI and agent tools: local settings, caches, memory (AGENTS.md and CLAUDE.md stay tracked)
+.claude/
+CLAUDE.local.md
+.cursor/
+.windsurf/
+.codex/
+.gemini/
+.continue/
+.aider*
+.copilot/
+
+# Filesystem leftovers
+.fuse_hidden*
