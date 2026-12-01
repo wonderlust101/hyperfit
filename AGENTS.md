@@ -13,7 +13,6 @@ You are the **builder**. Implement tickets end to end, including tests, and hand
 | `spec/product-definition.md` | What, who, why |
 | `spec/core-requirements.md` | The MVP by epic, with each ticket's goal and what is already decided |
 | `spec/technical-requirements.md` | Stack, architecture, data rules, testing, delivery, production |
-| `spec/roadmap.md` | Post-MVP, future ideas, and what was left out on purpose |
 | `guidance/brand-kit.md` | The brand as it stands today (provisional until HF-23) |
 | `guidance/patterns.md` | UI and UX do's and don'ts |
 | `guidance/accessibility.md` | WCAG 2.2 AA plus the AAA items we hold ourselves to |
@@ -53,7 +52,7 @@ New tickets follow the house style on the Confluence brief: Goal, Already decide
 ## Rules of the build
 
 - **Do not re-open settled choices.** No Tailwind, Sass, shadcn/ui, Radix or other headless libraries, Hono, tRPC, or Next.js reading the database. The open choices are listed on HF-16
-- **Do not build what was left out**: nutrition, social, AI coach, wearables, trainer mode, passwordless sign-in, admin role, analytics (see `spec/roadmap.md`)
+- **Do not build what was left out**: nutrition, social, AI coach, wearables, trainer mode, passwordless sign-in, admin role, analytics. Tickets labelled `post-mvp` wait until the MVP is done
 - The API owns all data and all business rules, and checks who is asking on every endpoint. The web app only displays and sends
 - Every UI component is hand-built, with its keyboard and screen-reader behaviour, and tested for it
 - Mobile-first, one-handed use mid-workout is the design target
