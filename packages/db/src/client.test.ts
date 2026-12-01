@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { sql } from 'drizzle-orm';
-import { createDb } from '@/client.ts';
-import { testUrl } from '@/test-db.ts';
+import { createDb } from './client.ts';
+import { testUrl } from './test-db.ts';
 
 test('runs a query through drizzle', async (t) => {
   const { db, pool } = createDb(testUrl());

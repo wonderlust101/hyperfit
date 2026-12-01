@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import pg from 'pg';
-import { assertDirectUrl, migrationsFolder, runMigrations } from '@/migrate.ts';
-import { createScratchDatabase } from '@/test-db.ts';
+import { assertDirectUrl, migrationsFolder, runMigrations } from './migrate.ts';
+import { createScratchDatabase } from './test-db.ts';
 
 const journal = JSON.parse(readFileSync(join(migrationsFolder, 'meta/_journal.json'), 'utf8')) as {
   entries: unknown[];

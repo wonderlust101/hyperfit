@@ -7,17 +7,17 @@
   },
   "scripts": {
     "generate": "drizzle-kit generate",
-    "migrate": "node --import @hyperfit/config/alias src/migrate.ts",
-    "seed": "node --import @hyperfit/config/alias src/seed.ts",
+    "migrate": "node src/migrate.ts",
+    "seed": "node src/seed.ts",
     "typecheck": "tsc",
-    "test": "node --import @hyperfit/config/alias --test \"src/**/*.test.ts\""
+    "test": "node --test \"src/**/*.test.ts\""
   },
   "devDependencies": {
+    "@hyperfit/config": "workspace:*",
     "@types/pg": "8.23.1",
     "drizzle-kit": "0.31.11"
   },
   "dependencies": {
-    "@hyperfit/config": "workspace:*",
     "drizzle-orm": "0.45.4",
     "pg": "8.23.1"
   }

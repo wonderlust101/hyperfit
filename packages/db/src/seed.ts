@@ -1,8 +1,8 @@
 import type { ExtractTablesWithRelations } from 'drizzle-orm';
 import type { NodePgQueryResultHKT } from 'drizzle-orm/node-postgres';
 import type { PgTransaction } from 'drizzle-orm/pg-core';
-import { createDb, type Database } from '@/client.ts';
-import type * as schema from '@/schema/index.ts';
+import { createDb, type Database } from './client.ts';
+import type * as schema from './schema/index.ts';
 
 export type Transaction = PgTransaction<
   NodePgQueryResultHKT,

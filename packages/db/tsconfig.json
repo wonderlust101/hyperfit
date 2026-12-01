@@ -1,9 +1,4 @@
 {
   "extends": "@hyperfit/config/tsconfig.node.json",
-  "include": ["src", "drizzle.config.ts"],
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./src/*"]
-    }
-  }
+  "include": ["src", "drizzle.config.ts"]
 }
