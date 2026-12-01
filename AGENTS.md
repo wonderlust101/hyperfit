@@ -21,7 +21,7 @@ Jira: site `sergeiborja.atlassian.net`, cloudId `98fd60c2-72fd-455f-835d-afeb39b
 
 ## The repository
 
-The rebuild replaces everything on `main` once HF-15 is done (credentials rotated, history scrubbed, school version tagged). The target layout is a Bun-workspaces monorepo:
+`development` is the working branch: every push and every PR goes there, never straight to `main`. `main` holds the school version (tagged `v0-school`) until the rebuild is promoted from `development`. The target layout is a Bun-workspaces monorepo:
 
 ```
 apps/web        Next.js (App Router), on Vercel
@@ -40,7 +40,7 @@ Exact package names are settled in HF-17. The school version (`src/`, `server/`,
 1. Pick one HF ticket. Check its "is blocked by" links: if a blocker is not Done, stop and say so
 2. If the ticket is labelled `decision-needed`, or a "To decide when refining" question has no suggested default, ask the user before building. Where there is a suggested default, propose it and wait for a yes
 3. Move the ticket to **In Progress**
-4. Branch from `main` as `HF-<n>-<short-slug>` (e.g. `HF-24-design-tokens`)
+4. Branch from `development` as `HF-<n>-<short-slug>` (e.g. `HF-24-design-tokens`), and open the PR against `development`
 5. Build it, with the tests that ticket needs (see the testing rules in `spec/technical-requirements.md`)
 6. Commit messages and the PR title start with the key: `HF-24: Add design tokens`
 7. Open a draft PR, link it on the ticket, and comment on the ticket with any decision made along the way
