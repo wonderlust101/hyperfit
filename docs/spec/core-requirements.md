@@ -26,7 +26,7 @@ Start points (blocked by nothing): HF-15, HF-16, HF-23, HF-31, HF-43, HF-73.
 - **HF-27** Pickers: combobox, tabs, date picker. Used by the exercise picker, history calendar and routine builder
 - **HF-28** App shell and navigation: every main area one tap away on a phone; a workout in progress reachable from every screen
 - **HF-29** Loading, empty and error states everywhere; a failed set save is visible and recoverable
-- **HF-30** Accessibility baseline (see `guidance/accessibility.md`)
+- **HF-30** Accessibility baseline (see `docs/guidance/accessibility.md`)
 
 ## HF-3 Accounts & sign-in
 
