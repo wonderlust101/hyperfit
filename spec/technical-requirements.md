@@ -1,0 +1,68 @@
+# Technical Requirements
+
+These were settled in the planning interview and are not up for debate unless the user reopens them. Choices still open are on **HF-16**; record each answer here when it closes.
+
+## Stack
+
+| Part | Choice |
+|------|--------|
+| Language | TypeScript everywhere |
+| Repository | One Bun-workspaces monorepo, no Turborepo. Bun installs and runs scripts; **Node is the runtime** |
+| Interface | Next.js (App Router), hosted on Vercel |
+| API | Express 5 on Node, hosted on Railway |
+| Database | Postgres on Neon |
+| Data access | Drizzle, with migrations |
+| Auth | Better Auth mounted inside the API; users and sessions in our own database; email + password only |
+| Contract | REST. Zod schemas per route → generated OpenAPI document → typed client for the web app |
+| Styling | Plain CSS Modules with nesting, cascade layers and custom properties. No Tailwind, no Sass |
+| Components | All hand-built, including keyboard behaviour and accessibility. No headless library, no shadcn |
+| Charts | Open (HF-16 / HF-64): hand-built SVG or a library |
+| Rate limiting | Redis-backed |
+
+## Architecture
+
+- The browser talks only to the Next.js app
+- Server Components read from the API; Server Actions send changes to it
+- **The API is the only part that touches the database.** It holds every business rule and checks who is asking on every endpoint
+- The web app holds no business rules and never imports the database package
+- The two apps agree through the OpenAPI document; the typed client is the only way the web app calls the API
+
+## Data rules
+
+- Nothing is migrated from MongoDB. New schema, new seeds
+- Every schema change is a reviewed Drizzle migration
+- Weights are stored once in a canonical unit and converted for display (canonical unit decided in HF-40 / HF-53)
+- A set records weight and reps, or a duration, depending on the exercise
+- Every set is saved as it is logged; a workout in progress lives on the server, not in browser storage
+- Exercises and premade routines are seeded from files in the repository; there is no admin screen
+- The demo account is shared, pre-seeded, resets on a schedule, and cannot change its credentials or delete itself
+
+## Testing
+
+Exhaustive, and tests ship with the feature in the same PR. Definition of done is set in HF-73.
+
+| Layer | Tool / rule |
+|-------|-------------|
+| Unit | Pure logic: unit conversion, stats, validation |
+| API integration | Real endpoints against a real Postgres, never a mock. Every personal-data endpoint is tested for who may call it |
+| Component | Every hand-built component in every state, including keyboard and screen-reader behaviour |
+| End-to-end | Playwright over the critical flows, run against the PR preview |
+| Visual regression | Catches look changes in the PR |
+| Accessibility | Automated checks in the suite, backed by checks by hand |
+| Coverage | Thresholds enforced in CI |
+
+## Delivery
+
+- GitHub Actions on every PR: lint, type checks, tests, build. Nothing merges red
+- Every PR gets a Vercel preview, a Railway PR environment and a Neon database branch
+- Merging to `main` runs migrations and deploys both apps
+- Considered and left out: dependency and secret scanning, Lighthouse and bundle-size budgets, commit-message rules
+
+## Production
+
+- Error tracking on both apps, with source maps and alerts
+- Rate limits on sign-in and writes
+- Structured logs with request IDs, health endpoints, uptime monitoring
+- Security hardening; secrets stay on the server and out of git
+- A measured performance pass by hand (Core Web Vitals on a mid-range phone, query timings)
+- Considered and left out: product analytics, real-visitor monitoring, automated performance budgets
