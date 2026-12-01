@@ -1,0 +1,80 @@
+# Local stack: `docker compose watch` runs everything, `docker compose run --build --rm test` runs the tests.
+x-app: &app
+  build:
+    context: .
+    dockerfile: docker/dev.Dockerfile
+  environment:
+    DATABASE_URL: postgres://hyperfit:hyperfit@db:5432/hyperfit
+    DATABASE_URL_DIRECT: postgres://hyperfit:hyperfit@db:5432/hyperfit
+
+services:
+  db:
+    image: postgres:18.7-trixie
+    environment:
+      POSTGRES_USER: hyperfit
+      POSTGRES_PASSWORD: hyperfit
+      POSTGRES_DB: hyperfit
+    ports:
+      - ${DB_PORT:-5433}:5432
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: pg_isready -U hyperfit -d hyperfit
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  migrate:
+    <<: *app
+    working_dir: /app/packages/db
+    command: bun run migrate
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    working_dir: /app/apps/api
+    command: bun run dev
+    ports:
+      - ${API_PORT:-4000}:4000
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    develop: &watch
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore: [node_modules/, .next/, .git/]
+        - action: rebuild
+          path: bun.lock
+
+  web:
+    <<: *app
+    working_dir: /app/apps/web
+    command: bun run dev
+    # The web app never talks to the database, so it gets no database URL
+    environment:
+      API_URL: http://api:4000
+    ports:
+      - ${WEB_PORT:-3000}:3000
+    depends_on:
+      - api
+    develop: *watch
+
+  test:
+    <<: *app
+    profiles: [test]
+    environment:
+      DATABASE_URL: postgres://hyperfit:hyperfit@db:5432/hyperfit_test
+      DATABASE_URL_DIRECT: postgres://hyperfit:hyperfit@db:5432/hyperfit_test
+    # Migrate once up front, so packages testing in parallel never race on it
+    command: sh -c "bun run --cwd packages/db migrate && bun run test"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
