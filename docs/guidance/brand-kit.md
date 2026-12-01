@@ -16,10 +16,10 @@
 
 ## Typography
 
-| Role | Font | Notes from the school version |
-|------|------|------|
-| Headings, labels | **Bebas Neue** 400 | Uppercase display face. h1 3.25rem, h2 2.5rem, h3 1.35rem |
-| Body, inputs, links | **Montserrat** (variable weight) | Line height 1.5, letter spacing 0.00625rem |
+| Role                | Font                             | Notes from the school version                             |
+| ------------------- | -------------------------------- | --------------------------------------------------------- |
+| Headings, labels    | **Bebas Neue** 400               | Uppercase display face. h1 3.25rem, h2 2.5rem, h3 1.35rem |
+| Body, inputs, links | **Montserrat** (variable weight) | Line height 1.5, letter spacing 0.00625rem                |
 
 Font files are self-hosted in `public/fonts/`. In the rebuild, load them with `next/font/local`.
 
@@ -27,17 +27,17 @@ Bebas Neue has no lowercase and no weights: use it only for short headings, numb
 
 ## Colour (school version)
 
-| Use | Value | Contrast on white |
-|-----|-------|-------------------|
-| Accent / primary | `#2A3FF4` | 6.74:1 |
-| Accent hover / pressed | `#192692` | 12.11:1 |
-| Accent light (decorative only) | `#5163FC`, `#5565F6`, `#3A52FF` | ~4.6:1 |
-| Accent tint background | `#F0F1FF` | — |
-| Ink (all text) | `#1D1D1B` | 16.88:1 |
-| Danger | `#DA3232`, hover `#C42D2D` | 4.68:1 / 5.58:1 |
-| Borders | `#DBDBDB`, `#E9E9E9` | decorative only |
-| Muted grey | `#B7B7B7` | **2.01:1, fails for text** |
-| Surface | `#FFFFFF`, subtle `#F8F8F8` | — |
+| Use                            | Value                           | Contrast on white          |
+| ------------------------------ | ------------------------------- | -------------------------- |
+| Accent / primary               | `#2A3FF4`                       | 6.74:1                     |
+| Accent hover / pressed         | `#192692`                       | 12.11:1                    |
+| Accent light (decorative only) | `#5163FC`, `#5565F6`, `#3A52FF` | ~4.6:1                     |
+| Accent tint background         | `#F0F1FF`                       | —                          |
+| Ink (all text)                 | `#1D1D1B`                       | 16.88:1                    |
+| Danger                         | `#DA3232`, hover `#C42D2D`      | 4.68:1 / 5.58:1            |
+| Borders                        | `#DBDBDB`, `#E9E9E9`            | decorative only            |
+| Muted grey                     | `#B7B7B7`                       | **2.01:1, fails for text** |
+| Surface                        | `#FFFFFF`, subtle `#F8F8F8`     | —                          |
 
 For HF-23 to settle: dark mode, a success colour, a full accent scale, a text-safe muted grey (≥ 4.5:1), and chart and muscle-map colours (the map's intensity scale needs to work for colour-blind people too).
 

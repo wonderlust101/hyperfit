@@ -9,10 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      # shortcut: build only; the school code has 255 lint errors and is being replaced. HF-21 adds lint, types and tests under this same job name
-      - run: npm run build
+          node-version-file: .nvmrc
+      - run: bun install --frozen-lockfile
+      # shortcut: build only; HF-21 adds lint, types and tests under this same job name
+      - run: bun run build

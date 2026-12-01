@@ -4,41 +4,65 @@ These were settled in the planning interview and in HF-16, and are not up for de
 
 ## Stack
 
-| Part | Choice |
-|------|--------|
-| Language | TypeScript 7 (the native compiler) everywhere |
-| Repository | One Bun-workspaces monorepo, no Turborepo. Bun installs and runs scripts; **Node is the runtime** |
-| Interface | Next.js 16 (App Router) with Cache Components and the React Compiler on, hosted on Vercel |
-| API | Express 5 on Node, hosted on Railway |
-| Database | Postgres on Neon |
-| Data access | Drizzle, with migrations |
-| Auth | Better Auth mounted inside the API; users and sessions in our own database; email + password only |
-| Contract | REST. Zod 4 schemas per route → OpenAPI document built with `@asteasolutions/zod-to-openapi` → types from `openapi-typescript` → `openapi-fetch` as the web app's client |
-| Dates and times | Temporal, built into Node 26; polyfilled in the web app until every target browser ships it |
-| Client state | Server Components and Server Actions first. Zustand holds the workout in progress on the client |
-| Styling | Plain CSS Modules with nesting, cascade layers and custom properties. No Tailwind, no Sass |
-| Components | All hand-built, including keyboard behaviour and accessibility. No headless library, no shadcn |
-| Charts | Open: hand-built SVG or a library, settled in HF-64 |
-| Lint and format | ESLint (typescript-eslint, Next.js rules, jsx-a11y) and Prettier |
-| Email | Resend |
-| Rate limiting | Redis-backed, on Upstash |
-| Security headers | helmet on the API |
-| Error tracking | Sentry |
-| Logging | Pino |
+| Part             | Choice                                                                                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Language         | TypeScript 7 (the native compiler) everywhere                                                                                                                            |
+| Repository       | One Bun-workspaces monorepo, no Turborepo. Bun installs and runs scripts; **Node is the runtime**                                                                        |
+| Interface        | Next.js 16 (App Router) with Cache Components and the React Compiler on, hosted on Vercel                                                                                |
+| API              | Express 5 on Node, hosted on Railway                                                                                                                                     |
+| Database         | Postgres on Neon                                                                                                                                                         |
+| Data access      | Drizzle, with migrations                                                                                                                                                 |
+| Auth             | Better Auth mounted inside the API; users and sessions in our own database; email + password only                                                                        |
+| Contract         | REST. Zod 4 schemas per route → OpenAPI document built with `@asteasolutions/zod-to-openapi` → types from `openapi-typescript` → `openapi-fetch` as the web app's client |
+| Dates and times  | Temporal, built into Node 26; polyfilled in the web app until every target browser ships it                                                                              |
+| Client state     | Server Components and Server Actions first. Zustand holds the workout in progress on the client                                                                          |
+| Styling          | Plain CSS Modules with nesting, cascade layers and custom properties. No Tailwind, no Sass                                                                               |
+| Components       | All hand-built, including keyboard behaviour and accessibility. No headless library, no shadcn                                                                           |
+| Charts           | Open: hand-built SVG or a library, settled in HF-64                                                                                                                      |
+| Lint and format  | ESLint (typescript-eslint, Next.js rules, jsx-a11y) and Prettier                                                                                                         |
+| Email            | Resend                                                                                                                                                                   |
+| Rate limiting    | Redis-backed, on Upstash                                                                                                                                                 |
+| Security headers | helmet on the API                                                                                                                                                        |
+| Error tracking   | Sentry                                                                                                                                                                   |
+| Logging          | Pino                                                                                                                                                                     |
 
 ## Versions
 
 Pinned exactly; bump them on purpose, in their own PR.
 
-| Tool | Version | Pinned in |
-|------|---------|-----------|
-| Node | 26.14.0 (LTS) | `.nvmrc` and `engines.node` |
-| Bun | 1.4.5 | `packageManager` in the root `package.json` |
-| Next.js | 16.4.6 | `apps/web/package.json` |
-| TypeScript | 7.0.2 | root `package.json` |
-| Zod | 4.6.7 | `packages/contracts/package.json` |
+| Tool       | Version       | Pinned in                                                                                  |
+| ---------- | ------------- | ------------------------------------------------------------------------------------------ |
+| Node       | 26.14.0 (LTS) | `.nvmrc` and `engines.node`                                                                |
+| Bun        | 1.4.5         | `packageManager` in the root `package.json`                                                |
+| Next.js    | 16.4.6        | `apps/web/package.json`                                                                    |
+| TypeScript | 7.0.2         | root `package.json`, as `@typescript/native` (6.0.2 under the `typescript` name for tools) |
+| Zod        | 4.6.7         | `packages/contracts/package.json`                                                          |
 
 CI, Vercel and Railway read the same files, so local, CI and production run the same versions.
+
+TypeScript 7 ships no API yet, so `typescript-eslint` and Next's build check cannot use it. Following the TypeScript team's advice, the root installs 7.0.2 under the alias `@typescript/native` (which provides `tsc`) and `@typescript/typescript6` under the name `typescript`. Drop the alias once typescript-eslint supports TS 7.
+
+## Repository layout
+
+Settled in HF-17.
+
+| Package               | Path                 | Holds                                                   |
+| --------------------- | -------------------- | ------------------------------------------------------- |
+| `@hyperfit/web`       | `apps/web`           | The Next.js app                                         |
+| `@hyperfit/api`       | `apps/api`           | The Express API                                         |
+| `@hyperfit/db`        | `packages/db`        | Drizzle schema, migrations and seeds (created in HF-18) |
+| `@hyperfit/contracts` | `packages/contracts` | Zod schemas shared by both apps                         |
+| `@hyperfit/config`    | `packages/config`    | Shared `tsconfig` bases                                 |
+
+- **One command:** `bun run dev` starts both apps; `lint`, `format`, `typecheck`, `test` and `build` run from the root too
+- **TypeScript:** `strict`, plus `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride` and `verbatimModuleSyntax`
+- **API on Node:** no build step. Node 26 strips types natively (`node --watch src/server.ts` in development, `node src/server.ts` in production), so the API uses erasable syntax only (no enums or namespaces) and imports with `.ts` extensions. `tsc` only type-checks
+- **Workspace packages** export their TypeScript source directly; nothing is pre-built
+- **Environment:** each app checks its variables with a Zod schema at start-up and refuses to start if any are wrong. The API loads `.env` with Node's `--env-file-if-exists`; Next.js loads its own and checks it in `instrumentation.ts`
+- **Path aliases:** `#/…` through the `imports` field of each app's `package.json` (works in Node, TypeScript and Next.js without plugins), not `tsconfig` `paths`
+- **Lint and format:** one ESLint flat config and one Prettier config at the root; Next.js and jsx-a11y rules apply to `apps/web` only
+- **Pre-commit hooks:** none. CI is the gate
+- **Dependencies** are pinned exactly (`bunfig.toml`)
 
 ## Architecture
 
@@ -62,15 +86,15 @@ CI, Vercel and Railway read the same files, so local, CI and production run the 
 
 Exhaustive, and tests ship with the feature in the same PR. Definition of done is set in HF-73.
 
-| Layer | Tool / rule |
-|-------|-------------|
-| Unit | Pure logic: unit conversion, stats, validation |
-| API integration | Real endpoints against a real Postgres, never a mock. Every personal-data endpoint is tested for who may call it |
-| Component | Every hand-built component in every state, including keyboard and screen-reader behaviour |
-| End-to-end | Playwright over the critical flows, run against the PR preview |
-| Visual regression | Catches look changes in the PR |
-| Accessibility | Automated checks in the suite, backed by checks by hand |
-| Coverage | Thresholds enforced in CI |
+| Layer             | Tool / rule                                                                                                      |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Unit              | Pure logic: unit conversion, stats, validation                                                                   |
+| API integration   | Real endpoints against a real Postgres, never a mock. Every personal-data endpoint is tested for who may call it |
+| Component         | Every hand-built component in every state, including keyboard and screen-reader behaviour                        |
+| End-to-end        | Playwright over the critical flows, run against the PR preview                                                   |
+| Visual regression | Catches look changes in the PR                                                                                   |
+| Accessibility     | Automated checks in the suite, backed by checks by hand                                                          |
+| Coverage          | Thresholds enforced in CI                                                                                        |
 
 ## Delivery
 
