@@ -11,6 +11,7 @@
   "dependencies": {
     "@hyperfit/config": "workspace:*",
     "@hyperfit/contracts": "workspace:*",
+    "@hyperfit/db": "workspace:*",
     "express": "5.3.0",
     "zod": "4.6.7"
   },
