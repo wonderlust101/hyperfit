@@ -6,14 +6,15 @@ These were settled in the planning interview and in HF-16, and are not up for de
 
 | Part | Choice |
 |------|--------|
-| Language | TypeScript everywhere |
+| Language | TypeScript 7 (the native compiler) everywhere |
 | Repository | One Bun-workspaces monorepo, no Turborepo. Bun installs and runs scripts; **Node is the runtime** |
-| Interface | Next.js 16 (App Router) with Cache Components on, hosted on Vercel |
+| Interface | Next.js 16 (App Router) with Cache Components and the React Compiler on, hosted on Vercel |
 | API | Express 5 on Node, hosted on Railway |
 | Database | Postgres on Neon |
 | Data access | Drizzle, with migrations |
 | Auth | Better Auth mounted inside the API; users and sessions in our own database; email + password only |
-| Contract | REST. Zod schemas per route → OpenAPI document built with `@asteasolutions/zod-to-openapi` → types from `openapi-typescript` → `openapi-fetch` as the web app's client |
+| Contract | REST. Zod 4 schemas per route → OpenAPI document built with `@asteasolutions/zod-to-openapi` → types from `openapi-typescript` → `openapi-fetch` as the web app's client |
+| Dates and times | Temporal, built into Node 26; polyfilled in the web app until every target browser ships it |
 | Client state | Server Components and Server Actions first. Zustand holds the workout in progress on the client |
 | Styling | Plain CSS Modules with nesting, cascade layers and custom properties. No Tailwind, no Sass |
 | Components | All hand-built, including keyboard behaviour and accessibility. No headless library, no shadcn |
@@ -21,6 +22,7 @@ These were settled in the planning interview and in HF-16, and are not up for de
 | Lint and format | ESLint (typescript-eslint, Next.js rules, jsx-a11y) and Prettier |
 | Email | Resend |
 | Rate limiting | Redis-backed, on Upstash |
+| Security headers | helmet on the API |
 | Error tracking | Sentry |
 | Logging | Pino |
 
@@ -33,6 +35,8 @@ Pinned exactly; bump them on purpose, in their own PR.
 | Node | 26.14.0 (LTS) | `.nvmrc` and `engines.node` |
 | Bun | 1.4.5 | `packageManager` in the root `package.json` |
 | Next.js | 16.4.6 | `apps/web/package.json` |
+| TypeScript | 7.0.2 | root `package.json` |
+| Zod | 4.6.7 | `packages/contracts/package.json` |
 
 CI, Vercel and Railway read the same files, so local, CI and production run the same versions.
 
