@@ -6,11 +6,11 @@ This is a rebuild of a CMPT 315 school project, whose original lives on the `v0-
 
 ## Running it
 
-Requires Node 26.14.0 (see `.nvmrc`) and Bun 1.4.5.
+Everything runs in Docker, so all you need is Docker with Compose.
 
 ```sh
-bun install
-bun run dev   # web on http://localhost:3000, API on http://localhost:4000
+docker compose watch                    # web on :3000, API on :4000, Postgres on :5433
+docker compose run --build --rm test    # every test, against a real Postgres
 ```
 
-Other scripts, all run from the root: `lint`, `format`, `typecheck`, `test`, `build`.
+Change the host ports in a root `.env` (see `.env.example`). Lint, format and type checks run from the root with Bun 1.4.5: `bun install`, then `bun run lint`, `format`, `typecheck` or `build`.
