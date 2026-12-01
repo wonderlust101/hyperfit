@@ -1,6 +1,6 @@
 # Technical Requirements
 
-These were settled in the planning interview and are not up for debate unless the user reopens them. Choices still open are on **HF-16**; record each answer here when it closes.
+These were settled in the planning interview and in HF-16, and are not up for debate unless the user reopens them.
 
 ## Stack
 
@@ -8,16 +8,33 @@ These were settled in the planning interview and are not up for debate unless th
 |------|--------|
 | Language | TypeScript everywhere |
 | Repository | One Bun-workspaces monorepo, no Turborepo. Bun installs and runs scripts; **Node is the runtime** |
-| Interface | Next.js (App Router), hosted on Vercel |
+| Interface | Next.js 16 (App Router) with Cache Components on, hosted on Vercel |
 | API | Express 5 on Node, hosted on Railway |
 | Database | Postgres on Neon |
 | Data access | Drizzle, with migrations |
 | Auth | Better Auth mounted inside the API; users and sessions in our own database; email + password only |
-| Contract | REST. Zod schemas per route → generated OpenAPI document → typed client for the web app |
+| Contract | REST. Zod schemas per route → OpenAPI document built with `@asteasolutions/zod-to-openapi` → types from `openapi-typescript` → `openapi-fetch` as the web app's client |
+| Client state | Server Components and Server Actions first. Zustand holds the workout in progress on the client |
 | Styling | Plain CSS Modules with nesting, cascade layers and custom properties. No Tailwind, no Sass |
 | Components | All hand-built, including keyboard behaviour and accessibility. No headless library, no shadcn |
-| Charts | Open (HF-16 / HF-64): hand-built SVG or a library |
-| Rate limiting | Redis-backed |
+| Charts | Open: hand-built SVG or a library, settled in HF-64 |
+| Lint and format | ESLint (typescript-eslint, Next.js rules, jsx-a11y) and Prettier |
+| Email | Resend |
+| Rate limiting | Redis-backed, on Upstash |
+| Error tracking | Sentry |
+| Logging | Pino |
+
+## Versions
+
+Pinned exactly; bump them on purpose, in their own PR.
+
+| Tool | Version | Pinned in |
+|------|---------|-----------|
+| Node | 26.14.0 (LTS) | `.nvmrc` and `engines.node` |
+| Bun | 1.4.5 | `packageManager` in the root `package.json` |
+| Next.js | 16.4.6 | `apps/web/package.json` |
+
+CI, Vercel and Railway read the same files, so local, CI and production run the same versions.
 
 ## Architecture
 

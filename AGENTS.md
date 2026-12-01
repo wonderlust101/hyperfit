@@ -51,7 +51,7 @@ New tickets follow the house style on the Confluence brief: Goal, Already decide
 
 ## Rules of the build
 
-- **Do not re-open settled choices.** No Tailwind, Sass, shadcn/ui, Radix or other headless libraries, Hono, tRPC, or Next.js reading the database. The open choices are listed on HF-16
+- **Do not re-open settled choices.** No Tailwind, Sass, shadcn/ui, Radix or other headless libraries, Hono, tRPC, or Next.js reading the database. The full stack, including the choices made in HF-16, is in `spec/technical-requirements.md`
 - **Do not build what was left out**: nutrition, social, AI coach, wearables, trainer mode, passwordless sign-in, admin role, analytics. Tickets labelled `post-mvp` wait until the MVP is done
 - The API owns all data and all business rules, and checks who is asking on every endpoint. The web app only displays and sends
 - Every UI component is hand-built, with its keyboard and screen-reader behaviour, and tested for it
