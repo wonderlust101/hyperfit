@@ -1,6 +1,8 @@
+import {API_URL} from './config.js';
+
 export const fetchRoutines = async () => {
     try {
-        const response = await fetch(`http://localhost:3000/routines`);
+        const response = await fetch(`${API_URL}/routines`);
 
         if (!response.ok) {
             console.error(`Status: ${response.status}`);
@@ -16,7 +18,7 @@ export const fetchRoutines = async () => {
 
 export const fetchRoutineById = async (id) => {
     try {
-        const response = await fetch(`http://localhost:3000/routines/${id}`);
+        const response = await fetch(`${API_URL}/routines/${id}`);
 
         if (!response.ok) {
             console.error(`Status: ${response.status} - Routine not found`);
@@ -32,7 +34,7 @@ export const fetchRoutineById = async (id) => {
 
 export const createRoutine = async (newRoutine) => {
     try {
-        const response = await fetch(`http://localhost:3000/routines`, {
+        const response = await fetch(`${API_URL}/routines`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newRoutine),
@@ -52,7 +54,7 @@ export const createRoutine = async (newRoutine) => {
 
 export const updateRoutine = async (id, updatedRoutine) => {
     try {
-        const response = await fetch(`http://localhost:3000/routines/${id}`, {
+        const response = await fetch(`${API_URL}/routines/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(updatedRoutine),
@@ -72,7 +74,7 @@ export const updateRoutine = async (id, updatedRoutine) => {
 
 export const deleteRoutine = async (id) => {
     try {
-        const response = await fetch(`http://localhost:3000/routines/${id}`, {
+        const response = await fetch(`${API_URL}/routines/${id}`, {
             method: 'DELETE',
         });
 

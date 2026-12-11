@@ -1,5 +1,5 @@
 {
-  "name": "cmpt315-gym",
+  "name": "hyperfit",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,8 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "server": "json-server src/data/tempUserDb.json --port 3000"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.6.1",
@@ -18,7 +17,6 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "install": "^0.13.0",
     "mongodb": "^6.13.0",
     "mongoose": "^8.10.0",
     "react": "^18.3.1",
