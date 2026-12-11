@@ -1,5 +1,4 @@
 import './TwoColumns.scss';
-import section from '@/components/Layout/Section/index.js';
 
 export default function TwoColumns({children, reverse}) {
     return (

@@ -1,5 +1,4 @@
 import './Instructions.scss';
-import React from 'react';
 
 export default function Instructions({steps}) {
     return (

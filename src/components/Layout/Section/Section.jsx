@@ -1,4 +1,3 @@
-import section from '@/components/Layout/Section/index.js';
 import './Section.scss';
 
 export default function Section({children, title, tip}) {

@@ -46,12 +46,6 @@ function CreateNewPassword() {
             return;
         }
 
-        // Store data into DTO
-        const userDTO = {
-            password,
-            confirmPassword,
-        };
-
         console.log('New password has been set for user');
         navigate('/');
     };

@@ -20,7 +20,7 @@ function ExercisesDetails() {
     const { id } = useParams();
     const [exercise, setExercise] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const [error] = useState(null);
 
     useEffect(() => {
         const loadExercise = async () => {

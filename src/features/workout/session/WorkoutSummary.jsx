@@ -1,4 +1,3 @@
-import React from 'react';
 import Button from '@/components/Button/index.js';
 import PageHeader from '@/components/Layout/PageHeader/index.js';
 import TwoColumns from '@/components/Layout/TwoColumns/index.js';
@@ -53,7 +52,7 @@ function WorkoutSummary() {
             await saveWorkoutStats({ userID, date, completedExercises });
             navigate('/workout');
             alert('Workout statistics saved successfully!');
-        } catch (err) {
+        } catch {
             alert('Failed to save workout statistics.');
         }
     };

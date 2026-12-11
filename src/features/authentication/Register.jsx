@@ -63,7 +63,7 @@ function Register() {
 
         <div className="grid gap-3">
             <div>
-                <h1>Let's Get Started</h1>
+                <h1>Let&apos;s Get Started</h1>
                 <p>Enter your credentials to access your account</p>
             </div>
 

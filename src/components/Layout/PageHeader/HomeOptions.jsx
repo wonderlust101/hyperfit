@@ -1,4 +1,3 @@
-import React from 'react';
 import Button from '@/components/Button';
 import LogIcon from '@/components/Icons/LogIcon';
 import CustomizeIcon from '@/components/Icons/CustomizeIcon';

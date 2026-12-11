@@ -9,3 +9,4 @@ server/Data
 coverage
 playwright-report
 test-results
+.superpowers

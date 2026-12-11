@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 
 import Section from '@/components/Layout/Section';
 import Card from '@/components/Card';
@@ -60,7 +60,7 @@ function ExercisesList() {
 
     const [exercisesList, setExercisesList] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const [error] = useState(null);
 
     useEffect(() => {
         const loadExercise = async () => {

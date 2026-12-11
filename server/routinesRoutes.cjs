@@ -1,7 +1,6 @@
 const { validateRoutine } = require('./validation.cjs');
 const express = require('express');
 const database = require('./connect.cjs');
-const { ObjectId } = require('mongodb');
 
 let routineRoutes = express.Router();
 
@@ -32,7 +31,7 @@ routineRoutes.route('/routines/:id').get(async (request, response) => {
         } else {
             response.status(404).json({ message: 'Routine not found' });
         }
-    } catch (error) {
+    } catch {
         response.status(400).json({ message: 'Invalid routine ID format' });
     }
 });
@@ -155,7 +154,7 @@ routineRoutes.route('/routines/:id').put(async (request, response) => {
         } else {
             response.json(data);
         }
-    } catch (error) {
+    } catch {
         response.status(400).json({ message: 'Invalid routine ID format' });
     }
 });
@@ -174,7 +173,7 @@ routineRoutes.route('/routines/:id').delete(async (request, response) => {
         } else {
             response.json({ message: 'Routine deleted successfully' });
         }
-    } catch (error) {
+    } catch {
         response.status(400).json({ message: 'Invalid routine ID format' });
     }
 });

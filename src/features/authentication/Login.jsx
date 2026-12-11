@@ -19,7 +19,7 @@ function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [errors, setErrors] = useState({});
-    const [serverError, setServerError] = useState('');
+    const [, setServerError] = useState('');
 
     useEffect(() => {
         setImage('/images/login-image.jpg');
@@ -94,7 +94,7 @@ function Login() {
                 </Button>
             </Form>
 
-            <p>Don't have an account? <Link className="link" to="/register">Create an account</Link></p>
+            <p>Don&apos;t have an account? <Link className="link" to="/register">Create an account</Link></p>
         </div>
     );
 }

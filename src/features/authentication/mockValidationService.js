@@ -41,7 +41,7 @@ export const validateUserLogInDTO = async (userDTO) => {
                 errors.email = {error: true, message: ''};
                 errors.password = {error: true, message: 'Invalid credentials'};
             }
-        } catch (error) {
+        } catch {
             errors.server = {error: true, message: 'Server connection error'};
         }
     }

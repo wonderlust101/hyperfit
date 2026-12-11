@@ -68,7 +68,7 @@ function UserProfile() {
                                                 <span>Age:</span> 26
                                             </li>
                                             <li>
-                                                <span>Height:</span> 5'10''
+                                                <span>Height:</span> 5&apos;10&apos;&apos;
                                             </li>
                                             <li>
                                                 <span>Weight:</span> 160lbs

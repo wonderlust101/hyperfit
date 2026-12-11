@@ -94,6 +94,15 @@ export default [
         languageOptions: { globals: globals.node },
     },
     {
+        // Dead CommonJS server code left in src/; removed with the legacy layer (Existing features, HWA-45).
+        files: ['src/features/authentication/validateRoutes.js', 'src/features/authentication/validationController.js'],
+        languageOptions: { globals: globals.node },
+    },
+    {
+        files: ['src/features/authentication/validateRoutes.js'],
+        languageOptions: { sourceType: 'commonjs' },
+    },
+    {
         files: ['server/**/*.cjs'],
         languageOptions: { sourceType: 'commonjs' },
     },

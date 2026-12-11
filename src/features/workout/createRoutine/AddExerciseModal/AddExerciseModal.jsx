@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 
 import Card from '@/components/Card';
 import ItemSearch from '@/components/ItemSearch';
@@ -53,7 +53,7 @@ export default function AddExerciseModal({modalType, setModalType, setRoutine}) 
     const [sets, setSets] = useState('');
     const [breakDuration, setBreakDuration] = useState('');
     const [exercisesList, setExercisesList] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [, setLoading] = useState(true);
 
     useEffect(() => {
         const getExercises = async () => {

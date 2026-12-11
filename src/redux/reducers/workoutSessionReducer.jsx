@@ -27,7 +27,7 @@ export default function workoutSessionReducer(state = initialState, action) {
         case 'setModifiedRoutine':
             return {...state, modifiedRoutine: action.payload};
 
-        case 'modifyRoutine':
+        case 'modifyRoutine': {
             if (!state.modifiedRoutine)
                 return state;
 
@@ -47,6 +47,7 @@ export default function workoutSessionReducer(state = initialState, action) {
                 ...state,
                 modifiedRoutine: updatedRoutine,
             };
+        }
 
         case 'setLoading':
             return {...state, loading: action.payload};
