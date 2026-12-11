@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import path from 'path';
 import react from '@vitejs/plugin-react';
 
@@ -17,5 +17,26 @@ export default defineConfig({
         alias: {
             '@': path.resolve(__dirname, 'src'),
         },
+    },
+    test: {
+        projects: [
+            {
+                extends: true,
+                test: {
+                    name: 'web',
+                    environment: 'jsdom',
+                    include: ['src/**/*.test.{js,jsx}'],
+                    setupFiles: ['src/test/setup.js'],
+                },
+            },
+            {
+                extends: true,
+                test: {
+                    name: 'server',
+                    environment: 'node',
+                    include: ['server/**/*.test.js'],
+                },
+            },
+        ],
     },
 });
