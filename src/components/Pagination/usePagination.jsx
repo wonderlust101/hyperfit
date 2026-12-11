@@ -1,7 +1,6 @@
-
-import {useDispatch, useSelector} from "react-redux";
-import {setCurrentPage} from "@/redux/actions/itemSearchActions";
-import {useWindowWidth} from "@/hooks/useWindowWidth";
+import {useDispatch, useSelector} from 'react-redux';
+import {setCurrentPage} from '@/redux/actions/itemSearchActions';
+import {useWindowWidth} from '@/hooks/useWindowWidth';
 
 export default function usePagination() {
     const dispatch = useDispatch();
@@ -44,9 +43,11 @@ export default function usePagination() {
             if (left > 2) {
                 pages.push('...');
             }
+
             for (let i = left; i <= right; i++) {
                 pages.push(i);
             }
+
             if (right < totalPages - 1) {
                 pages.push('...');
             }
@@ -63,6 +64,6 @@ export default function usePagination() {
         currentPage,
         totalPages,
         pageNumbers,
-        setPage
+        setPage,
     };
 }

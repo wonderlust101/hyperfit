@@ -26,5 +26,5 @@ Section.Column = function Section({children}) {
         <div>
             {children}
         </div>
-    )
-}
+    );
+};

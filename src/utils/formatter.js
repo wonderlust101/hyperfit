@@ -4,6 +4,7 @@ export function slugToTitle(string) {
 
 export function toSeconds(timeString) {
     const [minutes, seconds] = timeString.split(':').map(Number);
+
     return minutes * 60 + seconds;
 }
 
@@ -14,10 +15,10 @@ export function toTitle(string) {
 export function formatDate(date) {
     return date.toLocaleDateString('en-US', {
         weekday: 'long',
-        month  : 'long',
-        day    : 'numeric',
-        year   : 'numeric'
-    })
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+    });
 }
 
 export function formatTimeToString(seconds) {

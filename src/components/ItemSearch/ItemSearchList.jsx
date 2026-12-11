@@ -1,9 +1,8 @@
 import React, {useEffect} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {setCurrentPage, setTotalPages} from '@/redux/actions/itemSearchActions';
-import ItemSearchRow from "@/components/ItemSearch/ItemSearchRow.jsx";
+import ItemSearchRow from '@/components/ItemSearch/ItemSearchRow.jsx';
 import './ItemSearchList.scss';
-
 
 const ItemSearchList = ({data, columns, rowFormat, onDataClick}) => {
     const dispatch = useDispatch();
@@ -13,10 +12,13 @@ const ItemSearchList = ({data, columns, rowFormat, onDataClick}) => {
         const matchesSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase());
 
         const matchesFilters = Object.entries(selectedFilters).every(([group, selectedOptions]) => {
-            if (selectedOptions.length === 0) return true;
+            if (selectedOptions.length === 0)
+                return true;
+
             const itemValue = item[group];
             const itemValues = Array.isArray(itemValue) ? itemValue : [itemValue];
-            return selectedOptions.some(option => itemValues.includes(option));
+
+            return selectedOptions.some((option) => itemValues.includes(option));
         });
 
         return matchesSearch && matchesFilters;
@@ -30,7 +32,6 @@ const ItemSearchList = ({data, columns, rowFormat, onDataClick}) => {
         if (currentPage > newTotalPages) {
             dispatch(setCurrentPage(newTotalPages));
         }
-
     }, [filteredData.length, itemsPerPage, currentPage, dispatch]);
 
     // Pagination logic
@@ -50,7 +51,7 @@ const ItemSearchList = ({data, columns, rowFormat, onDataClick}) => {
             </li>
 
             {paginatedData.map((item, index) => (
-                <ItemSearchRow key={index} itemData={item} columnCount={columns.length} onDataClick={onDataClick} >
+                <ItemSearchRow key={index} itemData={item} columnCount={columns.length} onDataClick={onDataClick}>
                     {rowFormat(item)}
                 </ItemSearchRow>
             ))}

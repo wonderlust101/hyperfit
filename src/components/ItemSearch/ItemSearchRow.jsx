@@ -1,4 +1,4 @@
-import './ItemSearchRow.scss'
+import './ItemSearchRow.scss';
 
 const ItemSearchRow = ({children, itemData, columnCount, onDataClick }) => {
     return (

@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
-import authReducer from "@/redux/reducers/authReducer";
-import itemSearchReducer from "@/redux/reducers/itemSearchReducer";
-import workoutSessionReducer from "@/redux/reducers/workoutSessionReducer";
+import authReducer from '@/redux/reducers/authReducer';
+import itemSearchReducer from '@/redux/reducers/itemSearchReducer';
+import workoutSessionReducer from '@/redux/reducers/workoutSessionReducer';
 
 export const store = configureStore({
     reducer: {

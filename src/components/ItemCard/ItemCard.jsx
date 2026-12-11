@@ -4,8 +4,8 @@ import {Link} from 'react-router-dom';
 import Card from '@/components/Card';
 import Tag from '@/components/Tag';
 
-import './ItemCard.scss'
-import {formatTimeToString} from "@/utils/formatter.js";
+import './ItemCard.scss';
+import {formatTimeToString} from '@/utils/formatter.js';
 
 const ItemCardContext = createContext(null);
 
@@ -15,11 +15,11 @@ function ItemCard({data, baseLink}) {
             <Link to={`/${baseLink}/${data.id}`}>
                 <Card variant="item-card">
 
-                    <ItemCardImage/>
+                    <ItemCardImage />
 
                     <section className="item-card__content">
-                        <ItemCardText/>
-                        <ItemCardTags/>
+                        <ItemCardText />
+                        <ItemCardTags />
                     </section>
                 </Card>
             </Link>
@@ -32,13 +32,12 @@ const ItemCardImage = () => {
 
     return (
         <section className="item-card__image-container">
-            <img src={data.image} alt={`Cover image of ${data.name}`}/>
+            <img src={data.image} alt={`Cover image of ${data.name}`} />
 
-            <Tag tagTitle={data.level} color={data.level.toLowerCase()} size="small"/>
+            <Tag tagTitle={data.level} color={data.level.toLowerCase()} size="small" />
         </section>
-    )
-}
-
+    );
+};
 
 const ItemCardText = () => {
     const {data} = useContext(ItemCardContext);
@@ -49,7 +48,7 @@ const ItemCardText = () => {
 
             <div className="item-card__details">
                 <div className="item-card__author">
-                    <img className="item-card__author-image" src="/images/hyper-fit-profile-pic.png" alt=""/>
+                    <img className="item-card__author-image" src="/images/hyper-fit-profile-pic.png" alt="" />
                     <p className="item-card__author-name">HyperFit Team</p>
                 </div>
 
@@ -60,8 +59,8 @@ const ItemCardText = () => {
                 </p>
             </div>
         </div>
-    )
-}
+    );
+};
 
 const ItemCardTags = () => {
     const {data} = useContext(ItemCardContext);
@@ -70,11 +69,11 @@ const ItemCardTags = () => {
         <ul className="item-card__tags">
             {data.tags.map((tag, key) => (
                 <li key={key}>
-                    <Tag tagTitle={tag} color="blue" size="small"/>
+                    <Tag tagTitle={tag} color="blue" size="small" />
                 </li>
             ))}
         </ul>
-    )
-}
+    );
+};
 
 export default ItemCard;

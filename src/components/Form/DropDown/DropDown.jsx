@@ -1,8 +1,8 @@
-import {useEffect, useRef} from "react";
+import {useEffect, useRef} from 'react';
 
-import Button from "@/components/Button/index.js";
+import Button from '@/components/Button/index.js';
 
-import './DropDown.scss'
+import './DropDown.scss';
 
 export default function DropDown({children, color = 'blue', size = 'medium', label, active, onClick}) {
     const dropdownRef = useRef(null);
@@ -15,11 +15,11 @@ export default function DropDown({children, color = 'blue', size = 'medium', lab
         }
 
         if (active) {
-            document.addEventListener("mousedown", handleClickOutside);
+            document.addEventListener('mousedown', handleClickOutside);
         }
 
         return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
+            document.removeEventListener('mousedown', handleClickOutside);
         };
     }, [active, onClick]);
 

@@ -6,38 +6,38 @@ h1,
 h2,
 h3,
 h4,
-label{
-  font-family: 'Bebas Neue', sans-serif;
-  font-weight: 400;
-  color: #1D1D1B;
+label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    color: #1d1d1b;
 }
 
 h1 {
-  font-size: 3.25rem;
+    font-size: 3.25rem;
 
-  @include a.breakpoint(large) {
-    font-size: 3rem;
-  }
-  
-  @include a.breakpoint(medium) {
-    font-size: 2.75rem;
-  }
+    @include a.breakpoint(large) {
+        font-size: 3rem;
+    }
+
+    @include a.breakpoint(medium) {
+        font-size: 2.75rem;
+    }
 }
 
 h2 {
-  font-size: 2.5rem;
+    font-size: 2.5rem;
 }
 
 h3 {
-  font-size: 1.35rem;
+    font-size: 1.35rem;
 }
 
 p {
-  line-height: 1.5;
+    line-height: 1.5;
 }
 
 p.subtitle {
-  font-size: 0.75rem;
+    font-size: 0.75rem;
 }
 
 p,
@@ -45,25 +45,25 @@ a,
 li,
 input,
 option {
-  font-family: 'Montserrat', sans-serif;
-  letter-spacing: 0.00625rem;
-  color: #1D1D1B;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.00625rem;
+    color: #1d1d1b;
 }
 
 a {
-  text-decoration: none;
+    text-decoration: none;
 }
 
 a.link {
-  color: #2A3FF4;
-  font-weight: 500;
-  text-decoration: underline;
+    color: #2a3ff4;
+    font-weight: 500;
+    text-decoration: underline;
 
-  &:hover {
-    color: #192692;
-  }
+    &:hover {
+        color: #192692;
+    }
 }
 
 .text-indent {
-  padding-left: 1rem;
+    padding-left: 1rem;
 }

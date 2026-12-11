@@ -14,5 +14,5 @@ TwoColumns.Column = function TwoColumns({children}) {
         <section>
             {children}
         </section>
-    )
-}
+    );
+};

@@ -1,7 +1,6 @@
-import './CheckBoxGroup.scss'
+import './CheckBoxGroup.scss';
 
 export default function CheckBoxGroup({groupName, options, handleCheckBoxChange, variant}) {
-
     return (
         <div className={variant}>
             {options.map((option) => (
@@ -23,7 +22,7 @@ function CheckBox({label, id, onCheckBoxChange}) {
 
     return (
         <div className="check-box-group">
-            <input type="checkbox" id={id} name={id} value={label} onChange={handleChange}/>
+            <input type="checkbox" id={id} name={id} value={label} onChange={handleChange} />
             <label className="check-box-group__label" htmlFor={id}>{label}</label>
         </div>
     );

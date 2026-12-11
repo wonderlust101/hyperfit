@@ -9,6 +9,7 @@ function RadioInput({onChange, options, label, error, errorText}) {
 
     const handleRatingChange = (value) => {
         setSelectedRating(value);
+
         if (onChange) {
             onChange(value);
         }
@@ -21,10 +22,10 @@ function RadioInput({onChange, options, label, error, errorText}) {
             <div className="radio-input__row" style={{gridTemplateColumns: `repeat(${options.length}, 1fr)`}}>
                 {options.map((value) => (
                     <RadioInputContext.Provider key={value} value={{value, selectedRating, handleRatingChange}}>
-                        <Radio/>
+                        <Radio />
                     </RadioInputContext.Provider>
                 ))}
-                
+
                 {error && <p className="text-input__status">{errorText}</p>}
             </div>
         </div>
@@ -32,7 +33,7 @@ function RadioInput({onChange, options, label, error, errorText}) {
 }
 
 const Radio = () => {
-    const {value, selectedRating, handleRatingChange} = useContext(RadioInputContext)
+    const {value, selectedRating, handleRatingChange} = useContext(RadioInputContext);
 
     return (
         <label
@@ -52,7 +53,7 @@ const Radio = () => {
 
             <span className="radio-input__value">{value}</span>
         </label>
-    )
-}
+    );
+};
 
 export default RadioInput;

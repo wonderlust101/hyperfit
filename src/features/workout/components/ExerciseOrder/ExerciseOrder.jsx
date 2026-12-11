@@ -1,13 +1,13 @@
 import {toTitle} from '@/utils/formatter.js';
 
-import Button from "@/components/Button";
-import LoginIcon from "@/components/Icons/LoginIcon";
-import ExerciseOrderHeader from "./ExerciseOrderHeader";
-import ExerciseOrderSection from "./ExerciseOrderSection";
-import AddExerciseModal from "@/features/workout/createRoutine/AddExerciseModal";
+import Button from '@/components/Button';
+import LoginIcon from '@/components/Icons/LoginIcon';
+import ExerciseOrderHeader from './ExerciseOrderHeader';
+import ExerciseOrderSection from './ExerciseOrderSection';
+import AddExerciseModal from '@/features/workout/createRoutine/AddExerciseModal';
 
-import './ExerciseOrder.scss'
-import {useState} from "react";
+import './ExerciseOrder.scss';
+import {useState} from 'react';
 
 const exerciseTypes = ['warmups', 'exercises', 'stretches'];
 
@@ -16,9 +16,9 @@ function ExerciseOrder({routine, setRoutine, create = false}) {
 
     function handleAddExerciseModal(type) {
         if (modalType !== type) {
-            setModalType(type)
+            setModalType(type);
         } else {
-            setModalType(null)
+            setModalType(null);
         }
     }
 
@@ -40,7 +40,8 @@ function ExerciseOrder({routine, setRoutine, create = false}) {
 
                 return (
                     <div key={type} className="grid gap-1">
-                        <ExerciseOrderHeader type={type}
+                        <ExerciseOrderHeader
+                            type={type}
                             routine={routine}
                             hasExercises={hasExercises}
                         />
@@ -58,7 +59,7 @@ function ExerciseOrder({routine, setRoutine, create = false}) {
                                 size="full-width"
                                 onClick={() => handleAddExerciseModal(type)}
                             >
-                                <LoginIcon/>
+                                <LoginIcon />
                                 Add {toTitle(type)}
                             </Button>
                         }

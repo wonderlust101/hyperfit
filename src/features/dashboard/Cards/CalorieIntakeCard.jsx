@@ -1,5 +1,5 @@
-import StatsCard from "@/components/StatsCard/index.js";
-import {Bar} from "react-chartjs-2";
+import StatsCard from '@/components/StatsCard/index.js';
+import {Bar} from 'react-chartjs-2';
 import {
     Chart as ChartJS,
     CategoryScale,
@@ -7,8 +7,8 @@ import {
     BarElement,
     Title,
     Tooltip,
-    Legend
-} from "chart.js";
+    Legend,
+} from 'chart.js';
 
 // Register necessary chart elements
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
@@ -17,38 +17,38 @@ export default function CalorieIntakeCard() {
     const data = {
         datasets: [
             {
-                label          : "Consumed (g)",
-                data           : [50, 200],
+                label: 'Consumed (g)',
+                data: [50, 200],
                 backgroundColor: [
-                    "#B9C1FE",
-                    "#414FCA"
-                ]
-            }
+                    '#B9C1FE',
+                    '#414FCA',
+                ],
+            },
         ],
-        labels  : ["Yesterday", "Today"]
+        labels: ['Yesterday', 'Today'],
     };
 
     const options = {
-        responsive         : true,
+        responsive: true,
         maintainAspectRatio: false,
-        plugins            : {
+        plugins: {
             legend: {
-                display: false
+                display: false,
             },
         },
-        scales             : {
+        scales: {
             x: {
                 grid: {
-                    display: false
-                }
+                    display: false,
+                },
             },
 
-        }
+        },
     };
 
     return (
         <StatsCard title="Daily Calorie Intake" height="26rem">
-            <Bar data={data} options={options}/>
+            <Bar data={data} options={options} />
         </StatsCard>
     );
 }

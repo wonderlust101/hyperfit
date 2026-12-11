@@ -1,8 +1,8 @@
 import {Link, useNavigate} from 'react-router-dom';
 import { logout } from '@/redux/actions/authActions';
-import {useDispatch} from "react-redux";
+import {useDispatch} from 'react-redux';
 import './Navigation.scss';
-import './MobileNavigation.scss'
+import './MobileNavigation.scss';
 
 function Navigation({links, currentPage, mobile, onLinkClick }) {
     const navigate = useNavigate();
@@ -18,7 +18,7 @@ function Navigation({links, currentPage, mobile, onLinkClick }) {
     };
 
     return (
-        <ul className={mobile ? 'mobile-navigation': 'navigation__links'}>
+        <ul className={mobile ? 'mobile-navigation' : 'navigation__links'}>
             {links.map((link, key) => (
                 <li key={key}>
                     {link.title === 'Log Out' ? (
@@ -27,7 +27,7 @@ function Navigation({links, currentPage, mobile, onLinkClick }) {
                             onClick={handleLogout}
                         >
                             {link.icon}
-                            <span className='navigation__link-title'>
+                            <span className="navigation__link-title">
                                 {link.title}
                             </span>
                         </button>
@@ -36,11 +36,12 @@ function Navigation({links, currentPage, mobile, onLinkClick }) {
                             to={link.href}
                             className={`navigation__link ${isCurrentPage(link.title) ? 'active' : ''}`}
                             onClick={() => {
-                                if (onLinkClick) onLinkClick();
+                                if (onLinkClick)
+                                    onLinkClick();
                             }}
                         >
                             {link.icon}
-                            <span className='navigation__link-title'>
+                            <span className="navigation__link-title">
                                 {link.title}
                             </span>
                         </Link>

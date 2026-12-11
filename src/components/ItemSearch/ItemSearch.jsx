@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 
-import ItemSearchList from "@/components/ItemSearch/ItemSearchList.jsx";
+import ItemSearchList from '@/components/ItemSearch/ItemSearchList.jsx';
 import Pagination from '@/components/Pagination';
 import SearchBar from '@/components/SearchBar';
-import SearchFilters from "@/components/SearchFilters/SearchFilters.jsx";
+import SearchFilters from '@/components/SearchFilters/SearchFilters.jsx';
 
 import './ItemSearch.scss';
 

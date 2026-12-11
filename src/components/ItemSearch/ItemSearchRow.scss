@@ -1,81 +1,81 @@
 .item-search-row {
-  padding: 0.5rem;
-  font-size: 0.85rem;
-  cursor: pointer;
-
-  @include breakpoint(medium) {
-    padding: 1rems;
-  }
-
-  &:not(:last-child) {
-    border-bottom: 1px solid #DBDBDB;
-  }
-
-  &__container {
-    display: grid;
-    align-items: center;
-    padding: 1rem;
-    border-radius: 0.25rem;
-    gap: 1rem;
+    padding: 0.5rem;
+    font-size: 0.85rem;
+    cursor: pointer;
 
     @include breakpoint(medium) {
-      grid-template: 1fr/ 1fr 1fr !important;
-      padding: 1rem 0;
+        padding: 1rems;
+    }
 
-      & > div p {
-        font-family: "Bebas Neue", sans-serif;
-        font-weight: 400;
-        font-size: 2rem;
+    &:not(:last-child) {
+        border-bottom: 1px solid #dbdbdb;
+    }
 
-        @include breakpoint(x-small) {
-          font-size: 1.75rem;
+    &__container {
+        display: grid;
+        align-items: center;
+        padding: 1rem;
+        border-radius: 0.25rem;
+        gap: 1rem;
+
+        @include breakpoint(medium) {
+            grid-template: 1fr/ 1fr 1fr !important;
+            padding: 1rem 0;
+
+            & > div p {
+                font-family: 'Bebas Neue', sans-serif;
+                font-weight: 400;
+                font-size: 2rem;
+
+                @include breakpoint(x-small) {
+                    font-size: 1.75rem;
+                }
+            }
         }
-      }
+
+        @include breakpoint(small) {
+            grid-template: 1fr / 1fr !important;
+        }
+
+        & span {
+            display: none;
+            font-weight: 700;
+
+            @include breakpoint(medium) {
+                display: inline;
+            }
+        }
+
+        &:hover {
+            background-color: #f0f1ff;
+        }
     }
 
-    @include breakpoint(small) {
-      grid-template: 1fr / 1fr !important;
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.9rem;
+        font-weight: 700;
+
+        @include breakpoint(medium) {
+            grid-column: 1/-1;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        @include breakpoint(small) {
+            grid-column: unset;
+        }
     }
 
-    & span {
-      display: none;
-      font-weight: 700;
+    &__image {
+        height: 5rem;
+        width: 8rem;
+        object-fit: cover;
 
-      @include breakpoint(medium) {
-        display: inline;
-      }
+        @include breakpoint(medium) {
+            width: 100%;
+        }
     }
-
-    &:hover {
-      background-color: #F0F1FF;
-    }
-  }
-
-  &__item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-
-    @include breakpoint(medium) {
-      grid-column: 1/-1;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    @include breakpoint(small) {
-      grid-column: unset;
-    }
-  }
-
-  &__image {
-    height: 5rem;
-    width: 8rem;
-    object-fit: cover;
-
-    @include breakpoint(medium) {
-      width: 100%;
-    }
-  }
 }

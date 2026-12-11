@@ -1,7 +1,7 @@
 import TextInput from '@/components/Form/TextInput/index.js';
-import './SearchBar.scss'
-import {useDispatch, useSelector} from "react-redux";
-import {setSearchTerm} from "@/redux/actions/itemSearchActions";
+import './SearchBar.scss';
+import {useDispatch, useSelector} from 'react-redux';
+import {setSearchTerm} from '@/redux/actions/itemSearchActions';
 
 export default function SearchBar({children}) {
     const dispatch = useDispatch();

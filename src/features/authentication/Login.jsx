@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react';
 import {Link, useNavigate, useOutletContext} from 'react-router-dom';
 import {useDispatch} from 'react-redux';
 
-import {login} from '@/redux/actions/authActions'
+import {login} from '@/redux/actions/authActions';
 import {fetchUser} from '@/api/usersApi.js';
 import {validateUserLogInDTO} from '@/features/authentication/mockValidationService.js';
 
@@ -22,8 +22,8 @@ function Login() {
     const [serverError, setServerError] = useState('');
 
     useEffect(() => {
-        setImage('/images/login-image.jpg')
-        setQuote('"Every Day is a New Opportunity"')
+        setImage('/images/login-image.jpg');
+        setQuote('"Every Day is a New Opportunity"');
         document.title = 'Login | HyperFit';
     }, []);
 
@@ -32,12 +32,13 @@ function Login() {
 
         const userDTO = {
             email,
-            password
+            password,
         };
 
         try {
             // Validate Form Inputs using updated service
             const newErrors = await validateUserLogInDTO(userDTO);
+
             setErrors(newErrors);
 
             if (Object.keys(newErrors).length === 0) {
@@ -88,7 +89,7 @@ function Login() {
                 <Link className="authentication__link" to="/forgot-password">Forgot password?</Link>
 
                 <Button color="blue" size="full-width" type="submit">
-                    <LoginIcon/>
+                    <LoginIcon />
                     Log In
                 </Button>
             </Form>

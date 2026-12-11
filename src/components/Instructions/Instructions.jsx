@@ -1,11 +1,11 @@
-import './Instructions.scss'
+import './Instructions.scss';
 import React from 'react';
 
 export default function Instructions({steps}) {
     return (
         <div className="grid gap-05">
             <h3>Instructions:</h3>
-            
+
             <div className="instructions__details">
                 {steps.map((step, index) => (
                     <div key={index} className="instructions__step">

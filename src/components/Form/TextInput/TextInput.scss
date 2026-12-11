@@ -1,42 +1,42 @@
-@use  '../../../assets/styles/abstract' as a;
+@use '../../../assets/styles/abstract' as a;
 
 .text-input {
-  display: grid;
-  gap: 0.5rem;
+    display: grid;
+    gap: 0.5rem;
 
-  &__field {
-    width: 100%;
-    padding: 1rem 1.25rem;
-    font-size: 1.1rem;
-    background-color: #F8F8F8;
-    border-radius: 0.25rem;
-    border: 1px solid #B7B7B7;
-    outline: none !important;
+    &__field {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        font-size: 1.1rem;
+        background-color: #f8f8f8;
+        border-radius: 0.25rem;
+        border: 1px solid #b7b7b7;
+        outline: none !important;
 
-    &::placeholder {
-      opacity: 0.4;
+        &::placeholder {
+            opacity: 0.4;
+        }
+
+        &:focus {
+            border: 1px solid #2a3ff4;
+        }
+
+        &--error,
+        &--error:focus {
+            border: 1px solid #da3232;
+        }
     }
 
-    &:focus {
-      border: 1px solid #2A3FF4;
+    &__status {
+        font-weight: 500;
+        color: #da3232;
     }
 
-    &--error,
-    &--error:focus {
-      border: 1px solid #DA3232;
+    &__label {
+        font-size: 1.5rem;
     }
-  }
 
-  &__status {
-    font-weight: 500;
-    color: #DA3232;
-  }
-  
-  &__label {
-    font-size: 1.5rem;
-  }
-
-  &__optional {
-    color: #2A3FF4;
-  }
+    &__optional {
+        color: #2a3ff4;
+    }
 }

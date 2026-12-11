@@ -1,4 +1,4 @@
-import "./Card.scss";
+import './Card.scss';
 
 export default function Card({children, variant}) {
     return (

@@ -45,6 +45,7 @@ function validateRoutine(routine) {
         if (typeof routine.calories.min !== 'number') {
             errors.push("Routine 'calories.min' must be a number.");
         }
+
         if (typeof routine.calories.max !== 'number') {
             errors.push("Routine 'calories.max' must be a number.");
         }
@@ -63,6 +64,7 @@ function validateRoutine(routine) {
             if (!eq.name || typeof eq.name !== 'string') {
                 errors.push("Each equipment item must have a 'name' string.");
             }
+
             if (typeof eq.count !== 'number') {
                 errors.push("Each equipment item must have a 'count' number.");
             }
@@ -71,11 +73,13 @@ function validateRoutine(routine) {
 
     // Exercises (warmups, exercises, stretches)
     const exerciseBlocks = ['warmups', 'exercises', 'stretches'];
+
     if (!routine.exercises || typeof routine.exercises !== 'object') {
         errors.push("Routine 'exercises' must be an object.");
     } else {
         for (let block of exerciseBlocks) {
             const section = routine.exercises[block];
+
             if (!section || typeof section !== 'object') {
                 errors.push(`Exercises section '${block}' is missing or invalid.`);
                 continue;
@@ -88,24 +92,30 @@ function validateRoutine(routine) {
                     if (typeof setItem.workoutId !== 'number') {
                         errors.push(`'${block}.set[${index}].workoutId' must be a number.`);
                     }
+
                     if (typeof setItem.reps !== 'number') {
                         errors.push(`'${block}.set[${index}].reps' must be a number.`);
                     }
+
                     if (typeof setItem.sets !== 'number') {
                         errors.push(`'${block}.set[${index}].sets' must be a number.`);
                     }
+
                     if (typeof setItem.breakDuration !== 'number') {
                         errors.push(`'${block}.set[${index}].breakDuration' must be a number.`);
                     }
+
                     if (typeof setItem.duration !== 'number') {
                         errors.push(`'${block}.set[${index}].duration' must be a number.`);
                     }
+
                     if (!setItem.calories || typeof setItem.calories !== 'object') {
                         errors.push(`'${block}.set[${index}].calories' must be an object.`);
                     } else {
                         if (typeof setItem.calories.min !== 'number') {
                             errors.push(`'${block}.set[${index}].calories.min' must be a number.`);
                         }
+
                         if (typeof setItem.calories.max !== 'number') {
                             errors.push(`'${block}.set[${index}].calories.max' must be a number.`);
                         }

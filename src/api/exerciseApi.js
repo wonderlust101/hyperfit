@@ -6,12 +6,14 @@ export const fetchExercises = async () => {
 
         if (!response.ok) {
             console.error(`Status: ${response.status}`);
+
             return null;
         }
 
         return await response.json();
     } catch (error) {
         console.error('Error fetching exercises:', error);
+
         return null;
     }
 };
@@ -22,12 +24,14 @@ export const fetchExerciseById = async (id) => {
 
         if (!response.ok) {
             console.error(`Status: ${response.status} - Exercise not found`);
+
             return null;
         }
 
         return await response.json();
     } catch (error) {
         console.error('Error fetching exercise by ID:', error);
+
         return null;
     }
 };
@@ -45,7 +49,7 @@ export const createMultiExercise = async (exercises) => {
                 },
                 body: JSON.stringify(exercise),
                 signal,
-            })
+            }),
         );
 
         const responses = await Promise.all(promises);
@@ -54,6 +58,7 @@ export const createMultiExercise = async (exercises) => {
             if (!response.ok) {
                 console.error(`Failed to create exercise. Status: ${response.status}`);
                 controller.abort(); // Abort all remaining requests
+
                 return null;
             }
         }
@@ -65,6 +70,7 @@ export const createMultiExercise = async (exercises) => {
         } else {
             console.error('Error creating multiple exercises:', error);
         }
+
         return null;
     }
 };
@@ -72,19 +78,21 @@ export const createMultiExercise = async (exercises) => {
 export const createMultiExercisesTransaction = async (exercises) => {
     try {
         const response = await fetch(`${API_URL}/exercises/bulk`, {
-            method : 'POST',
+            method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body   : JSON.stringify(exercises)
+            body: JSON.stringify(exercises),
         });
 
         if (!response.ok) {
             console.error(`Status: ${response.status} - Bulk insert failed`);
+
             return null;
         }
 
         return await response.json();
     } catch (error) {
         console.error('Error sending multi-exercise data:', error);
+
         return null;
     }
-}
+};

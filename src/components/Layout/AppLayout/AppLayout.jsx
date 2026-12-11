@@ -12,10 +12,10 @@ function AppLayout() {
 
     return (
         <div className="app-layout">
-            <SideBar currentPage={section}/>
+            <SideBar currentPage={section} />
 
             <main className="app-layout__main">
-                <Outlet/>
+                <Outlet />
             </main>
         </div>
     );

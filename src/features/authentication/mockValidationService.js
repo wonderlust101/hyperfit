@@ -4,10 +4,10 @@ import {
     firstNameValidation,
     lastNameValidation,
     newEmailValidation,
-    emailValidation, 
-    passwordValidation
+    emailValidation,
+    passwordValidation,
 } from './authentication.js';
-import {fetchUser} from "@/api/usersApi";
+import {fetchUser} from '@/api/usersApi';
 
 export const validateUserCreateDTO = async (userDTO) => {
     let errors = {};

@@ -16,7 +16,7 @@ export default function OptionSelect({id, name, label, error, errorText, variant
                 value={value || ''}
                 onChange={onChange}
             >
-                <option className='option-select' value="" disabled={!!value}>{placeholder}</option>
+                <option className="option-select" value="" disabled={!!value}>{placeholder}</option>
 
                 {options.map((option, index) => (
                     <option key={index} value={option}>

@@ -1,17 +1,19 @@
 const {MongoClient, ServerApiVersion} = require('mongodb');
-require('dotenv').config({path: "./config.env"});
+
+require('dotenv').config({path: './config.env'});
+
 const uri = process.env.ATLAS_URI;
 
 // Create a MongoClient with a MongoClientOptions object to set the Stable API version
 const client = new MongoClient(uri, {
     serverApi: {
-        version          : ServerApiVersion.v1,
-        strict           : true,
+        version: ServerApiVersion.v1,
+        strict: true,
         deprecationErrors: true,
-    }
+    },
 });
 
-let database
+let database;
 let mongoClient;
 
 module.exports = {
@@ -19,28 +21,32 @@ module.exports = {
         try {
             await client.connect();
 
-            database = client.db("Gym_App");
+            database = client.db('Gym_App');
             mongoClient = client;
 
-            console.log("Successfully connected to MongoDB");
+            console.log('Successfully connected to MongoDB');
+
             return true;
         } catch (error) {
-            console.error("Failed to connect to MongoDB", error);
+            console.error('Failed to connect to MongoDB', error);
+
             return false;
         }
     },
 
     getDb: () => {
         if (!database) {
-            throw new Error("Database not initialized. Call connectToServer first.");
+            throw new Error('Database not initialized. Call connectToServer first.');
         }
+
         return database;
     },
 
     getClient: () => {
         if (!mongoClient) {
-            throw new Error("Client not initialized. Call connectToServer first.");
+            throw new Error('Client not initialized. Call connectToServer first.');
         }
+
         return mongoClient;
     },
 
@@ -50,9 +56,8 @@ module.exports = {
             database = null;
             mongoClient = null;
         }
-    }
-}
-
+    },
+};
 
 // Add Export Code here
 

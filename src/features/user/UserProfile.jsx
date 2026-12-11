@@ -3,11 +3,11 @@ import Section from '@/components/Layout/Section/index.js';
 import Card from '@/components/Card/index.js';
 import PageHeader from '@/components/Layout/PageHeader/index.js';
 
-import './UserProfile.scss'
+import './UserProfile.scss';
 import ItemCard from '@/components/ItemCard/index.js';
-import {useEffect, useState} from "react";
-import {fetchRoutines} from "@/api/routinesApi";
-import LoadingScreen from "@/components/LoadingScreen";
+import {useEffect, useState} from 'react';
+import {fetchRoutines} from '@/api/routinesApi';
+import LoadingScreen from '@/components/LoadingScreen';
 
 function UserProfile() {
     const [routines, setRoutines] = useState([]);
@@ -17,13 +17,14 @@ function UserProfile() {
         const getRoutines = async () => {
             try {
                 const data = await fetchRoutines();
+
                 if (data) {
                     setRoutines(data);
                 } else {
-                    console.error("No routines found.");
+                    console.error('No routines found.');
                 }
             } catch (error) {
-                console.error("Error fetching routines:", error);
+                console.error('Error fetching routines:', error);
             } finally {
                 setLoading(false);
             }
@@ -32,7 +33,8 @@ function UserProfile() {
         getRoutines();
     }, []);
 
-    if (loading) return <LoadingScreen/>;
+    if (loading)
+        return <LoadingScreen />;
 
     return (
         <>
@@ -47,12 +49,12 @@ function UserProfile() {
                         <Card>
                             <section className="user-profile">
                                 <div className="user-profile__content">
-                                    <img src="/images/sergei-borja.jpg" alt=""/>
+                                    <img src="/images/sergei-borja.jpg" alt="" />
 
                                     <div className="user-profile__text">
                                         <p className="user-profile__bio">
                                             <span>Bio:</span>
-                                            <br/>
+                                            <br />
                                             Lorem ipsum dolor sit amet. Et doloremque assumenda eos quae commodi sed
                                             magni pariatur et ipsam unde. Ut omnis perferendis sed quasi totam ut
                                             doloremque iusto.
@@ -81,18 +83,18 @@ function UserProfile() {
                         </Card>
                     </Section>
                 </TwoColumns.Column>
-                
+
                 <TwoColumns.Column>
                     <Section
                         title="Favourite Workouts"
                         tip="These are Sergei’s go-to workouts for strength, endurance, and overall fitness."
                     >
-                        <ItemCard data={routines.find((ro) => ro.id === Number(1))} baseLink="workout/routines"/>
-                        <ItemCard data={routines.find((ro) => ro.id === Number(2))} baseLink="workout/routines"/>
-                        <ItemCard data={routines.find((ro) => ro.id === Number(3))} baseLink="workout/routines"/>
-                        <ItemCard data={routines.find((ro) => ro.id === Number(4))} baseLink="workout/routines"/>
-                        <ItemCard data={routines.find((ro) => ro.id === Number(1))} baseLink="workout/routines"/>
-                        <ItemCard data={routines.find((ro) => ro.id === Number(2))} baseLink="workout/routines"/>
+                        <ItemCard data={routines.find((ro) => ro.id === Number(1))} baseLink="workout/routines" />
+                        <ItemCard data={routines.find((ro) => ro.id === Number(2))} baseLink="workout/routines" />
+                        <ItemCard data={routines.find((ro) => ro.id === Number(3))} baseLink="workout/routines" />
+                        <ItemCard data={routines.find((ro) => ro.id === Number(4))} baseLink="workout/routines" />
+                        <ItemCard data={routines.find((ro) => ro.id === Number(1))} baseLink="workout/routines" />
+                        <ItemCard data={routines.find((ro) => ro.id === Number(2))} baseLink="workout/routines" />
                     </Section>
                 </TwoColumns.Column>
             </TwoColumns>

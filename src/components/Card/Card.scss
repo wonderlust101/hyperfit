@@ -1,16 +1,16 @@
 .card {
-  display: grid;
-  gap: 2rem;
-  padding: 2rem;
-  border-radius: 0.25rem;
-  background-color: #FFFFFF;
-  border: 1px solid #DBDBDB;
-  
-  @include breakpoint(small) {
-    padding: 1.5rem;
-  }
+    display: grid;
+    gap: 2rem;
+    padding: 2rem;
+    border-radius: 0.25rem;
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
 
-  & label {
-    font-size: 1.35rem;
-  }
+    @include breakpoint(small) {
+        padding: 1.5rem;
+    }
+
+    & label {
+        font-size: 1.35rem;
+    }
 }

@@ -11,7 +11,7 @@ export default function SessionTimer() {
     const navigate = useNavigate();
     const {id} = useParams();
 
-    const workoutState = useSelector(state => state.workoutSession.workoutState);
+    const workoutState = useSelector((state) => state.workoutSession.workoutState);
     const isPaused = workoutState.isPaused;
     const currentExercise = workoutState.allExercises[workoutState.currentExerciseIndex];
 
@@ -20,6 +20,7 @@ export default function SessionTimer() {
     const formatTime = (seconds) => {
         const mins = Math.floor(seconds / 60);
         const secs = seconds % 60;
+
         return `${mins}:${secs < 10 ? '0' + secs : secs}`;
     };
 
@@ -47,7 +48,7 @@ export default function SessionTimer() {
                     <h3>Set {workoutState.currentSet}/{currentExercise.sets}</h3>
                 </div>
 
-                <h2 className='session-timer__time-remaining'>{formatTime(workoutState.remainingExerciseDuration)} remaining</h2>
+                <h2 className="session-timer__time-remaining">{formatTime(workoutState.remainingExerciseDuration)} remaining</h2>
             </div>
 
             <div className="session-timer__button-row">

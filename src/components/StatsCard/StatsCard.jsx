@@ -1,5 +1,5 @@
-import Card from "@/components/Card";
-import './StatsCard.scss'
+import Card from '@/components/Card';
+import './StatsCard.scss';
 
 export default function StatsCard({children, title, height = '100%'}) {
     return (

@@ -1,33 +1,33 @@
-import StatsCard from "@/components/StatsCard/index.js";
-import { Pie } from "react-chartjs-2";
+import StatsCard from '@/components/StatsCard/index.js';
+import { Pie } from 'react-chartjs-2';
 import {
     Chart as ChartJS,
     ArcElement,
     Tooltip,
-    Legend
-} from "chart.js";
+    Legend,
+} from 'chart.js';
 
 // Register necessary chart elements
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 export default function MuscleGroupDistributionCard() {
     const data = {
-        labels: ["Chest", "Back", "Legs", "Arms", "Shoulders", "Core"],
+        labels: ['Chest', 'Back', 'Legs', 'Arms', 'Shoulders', 'Core'],
         datasets: [
             {
-                label: "Training Time (Minutes)",
+                label: 'Training Time (Minutes)',
                 data: [90, 120, 150, 60, 80, 50], // Example training time per muscle group
                 backgroundColor: [
-                    "#b9c1fe",
-                    "#8592fd",
-                    "#5163FC",
-                    "#3945b0",
-                    "#202865",
-                    "#080a19"
+                    '#b9c1fe',
+                    '#8592fd',
+                    '#5163FC',
+                    '#3945b0',
+                    '#202865',
+                    '#080a19',
                 ],
-                borderWidth: 0
-            }
-        ]
+                borderWidth: 0,
+            },
+        ],
     };
 
     const options = {
@@ -35,12 +35,12 @@ export default function MuscleGroupDistributionCard() {
         maintainAspectRatio: false,
         plugins: {
             legend: {
-                position: "bottom"
+                position: 'bottom',
             },
             tooltip: {
-                enabled: true
-            }
-        }
+                enabled: true,
+            },
+        },
     };
 
     return (

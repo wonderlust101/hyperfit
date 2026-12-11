@@ -13,13 +13,13 @@ function CreateNewPassword() {
 
     const [password, setPassword] = useState();
     const [confirmPassword, setConfirmPassword] = useState('');
-    const [errors, setErrors] = useState({})
+    const [errors, setErrors] = useState({});
 
     document.title = 'Create New Password | HyperFit';
 
     useEffect(() => {
-        setImage('/images/forgot-password.jpg')
-        setQuote('"Let’s get you back on track!"')
+        setImage('/images/forgot-password.jpg');
+        setQuote('"Let’s get you back on track!"');
         document.title = 'Login | HyperFit';
     }, []);
 
@@ -27,13 +27,14 @@ function CreateNewPassword() {
         let newErrors = {...errors};
 
         // Password Validation
-        createPasswordValidation(password, newErrors)
-        createConfirmPasswordValidation(password, newErrors)
+        createPasswordValidation(password, newErrors);
+        createConfirmPasswordValidation(password, newErrors);
 
         // Set errors and return true if no errors exists
         setErrors(newErrors);
+
         return Object.keys(newErrors).length === 0;
-    }
+    };
 
     const handleNewPassword = (e) => {
         e.preventDefault();
@@ -41,13 +42,14 @@ function CreateNewPassword() {
         // Validate Form Inputs
         if (!validation()) {
             console.log('Form not submitted: Invalid Fields');
-            return
+
+            return;
         }
 
         // Store data into DTO
         const userDTO = {
             password,
-            confirmPassword
+            confirmPassword,
         };
 
         console.log('New password has been set for user');
@@ -87,7 +89,7 @@ function CreateNewPassword() {
                 />
 
                 <Button color="blue" size="full-width" type="submit">
-                    <LoginIcon/>
+                    <LoginIcon />
                     Reset Password
                 </Button>
             </Form>

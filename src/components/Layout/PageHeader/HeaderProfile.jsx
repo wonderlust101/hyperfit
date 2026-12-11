@@ -1,12 +1,11 @@
 import {useSelector} from 'react-redux';
 import {Link} from 'react-router-dom';
-import './HeaderProfile.scss'
+import './HeaderProfile.scss';
 
 function HeaderProfile() {
-
     return (
         <div className="header-profile">
-            <HeaderProfileUser/>
+            <HeaderProfileUser />
         </div>
     );
 }
@@ -28,7 +27,7 @@ const HeaderProfileUser = () => {
                 <Link to="/user-profile" className="header-profile__edit">View Profile</Link>
             </div>
         </div>
-    )
-}
+    );
+};
 
 export default HeaderProfile;
