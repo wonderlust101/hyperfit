@@ -85,6 +85,8 @@ export default [
             ...reactHooks.configs.recommended.rules,
             // TypeScript replaces prop-types.
             'react/prop-types': 'off',
+            // Lets `const { _id, ...rest } = doc` drop fields without a lint error.
+            'no-unused-vars': ['error', { ignoreRestSiblings: true }],
             'react/jsx-no-target-blank': 'off',
             'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
         },
