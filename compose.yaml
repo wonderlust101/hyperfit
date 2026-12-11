@@ -1,0 +1,73 @@
+# Local development stack: MongoDB (single-node replica set), the API and the web app.
+# Ports bind to 127.0.0.1 only: this MongoDB has no password.
+
+x-node-healthcheck: &node-healthcheck
+  interval: 5s
+  timeout: 3s
+  retries: 30
+
+services:
+  mongo:
+    image: mongo:8
+    command: ['--replSet', 'rs0', '--bind_ip_all']
+    ports:
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    # Initiates the replica set on first start. The member host must be `mongo:27017` so the api container can reach it;
+    # from the host, `?directConnection=true` skips the member list.
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'mongosh',
+          '--quiet',
+          '--eval',
+          "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }] }).ok }",
+        ]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 10s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: ['npm', 'run', 'api']
+    init: true
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/?replicaSet=rs0
+      MONGODB_DB: Gym_App
+      PORT: '3000'
+    ports:
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      <<: *node-healthcheck
+      test: ['CMD', 'node', '-e', "require('net').connect(3000, '127.0.0.1').on('connect', () => process.exit(0)).on('error', () => process.exit(1))"]
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: ['npm', 'run', 'dev', '--', '--host', '0.0.0.0']
+    init: true
+    environment:
+      VITE_API_URL: http://localhost:3000
+    ports:
+      - '127.0.0.1:5173:5173'
+    volumes:
+      - .:/app
+      - /app/node_modules
+    healthcheck:
+      <<: *node-healthcheck
+      test: ['CMD', 'node', '-e', "require('net').connect(5173, '127.0.0.1').on('connect', () => process.exit(0)).on('error', () => process.exit(1))"]
+
+volumes:
+  mongo-data:

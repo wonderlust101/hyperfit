@@ -1,0 +1,9 @@
+# Development image: dependencies only. The source is bind-mounted by compose.yaml.
+FROM node:26-alpine
+
+RUN mkdir -p /app && chown node:node /app
+WORKDIR /app
+USER node
+
+COPY --chown=node:node package.json package-lock.json ./
+RUN npm ci
