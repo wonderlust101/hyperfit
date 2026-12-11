@@ -1,4 +1,4 @@
-import './ImageUpload.scss'
+import './ImageUpload.scss';
 
 export default function ImageUpload({imagePreview, label, handleImageUpload, showOptional}) {
     return (
@@ -19,12 +19,12 @@ export default function ImageUpload({imagePreview, label, handleImageUpload, sho
                     <div className="image-upload__image-placeholder"></div>
                 )}
 
-                <label className='button button--blue button--medium' htmlFor="image">
+                <label className="button button--blue button--medium" htmlFor="image">
                     SELECT FROM COMPUTER
                 </label>
 
                 <input
-                    style={{display: "none"}}
+                    style={{display: 'none'}}
                     id="image"
                     type="file"
                     accept="image/*"

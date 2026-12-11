@@ -1,4 +1,4 @@
-import {useDispatch} from "react-redux";
+import {useDispatch} from 'react-redux';
 import {useEffect, useState} from 'react';
 import {Link, useNavigate, useOutletContext} from 'react-router-dom';
 
@@ -9,8 +9,7 @@ import LoginIcon from '@/components/Icons/LoginIcon';
 import {createUser} from '@/api/usersApi.js';
 import Button from '@/components/Button/index.js';
 import {validateUserCreateDTO} from '@/features/authentication/mockValidationService.js';
-import {login} from "@/redux/actions/authActions";
-
+import {login} from '@/redux/actions/authActions';
 
 function Register() {
     const dispatch = useDispatch();
@@ -26,29 +25,32 @@ function Register() {
     const [errors, setErrors] = useState({});
 
     useEffect(() => {
-        setImage('/images/register-image.jpg')
-        setQuote('"Start Your Fitness Journey Now"')
+        setImage('/images/register-image.jpg');
+        setQuote('"Start Your Fitness Journey Now"');
         document.title = 'Register | HyperFit';
     }, []);
 
-
     const handleRegister = async (e) => {
         e.preventDefault();
+
         const userDTO = {
             firstName,
             lastName,
             email,
             password,
-            confirmPassword
+            confirmPassword,
         };
 
         // Validate Form Inputs using Mock Service
         const newErrors = await validateUserCreateDTO(userDTO);
+
         setErrors(newErrors);
 
         const isValid = Object.keys(newErrors).length === 0;
+
         if (!isValid) {
             console.log('Form not submitted: Invalid Fields');
+
             return;
         }
 
@@ -56,13 +58,12 @@ function Register() {
         dispatch(login(userDTO));
         navigate('/');
     };
-        
 
     return (
 
         <div className="grid gap-3">
             <div>
-                <h1>Let's Get Started</h1>
+                <h1>Let&apos;s Get Started</h1>
                 <p>Enter your credentials to access your account</p>
             </div>
 
@@ -123,7 +124,7 @@ function Register() {
                 />
 
                 <Button color="blue" size="full-width" type="submit">
-                    <LoginIcon/>
+                    <LoginIcon />
                     Create an Account
                 </Button>
             </Form>
@@ -132,7 +133,7 @@ function Register() {
                 Already have an account? <Link className="link" to="/login">Login here</Link>
             </p>
         </div>
-               
+
     );
 }
 

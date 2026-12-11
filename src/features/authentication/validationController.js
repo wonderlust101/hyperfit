@@ -4,8 +4,8 @@ import {
     firstNameValidation,
     lastNameValidation,
     newEmailValidation,
-    emailValidation, 
-    passwordValidation
+    emailValidation,
+    passwordValidation,
 } from './authentication.js';
 
 exports.validateUserCreateDTO = async (req, res) => {
@@ -48,4 +48,3 @@ exports.validateEmailDTO = async (req, res) => {
 
     res.json(errors);
 };
-

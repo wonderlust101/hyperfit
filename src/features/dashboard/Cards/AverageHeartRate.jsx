@@ -1,5 +1,5 @@
-import StatsCard from "@/components/StatsCard/index.js";
-import { Line } from "react-chartjs-2";
+import StatsCard from '@/components/StatsCard/index.js';
+import { Line } from 'react-chartjs-2';
 import {
     Chart as ChartJS,
     CategoryScale,
@@ -7,41 +7,41 @@ import {
     PointElement,
     LineElement,
     Tooltip,
-    Legend
-} from "chart.js";
+    Legend,
+} from 'chart.js';
 
 // Register necessary chart elements
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend);
 
 export default function HeartRateProgressCard() {
     const data = {
-        labels: ["0 min", "5 min", "10 min", "15 min", "20 min", "25 min", "30 min"],
+        labels: ['0 min', '5 min', '10 min', '15 min', '20 min', '25 min', '30 min'],
         datasets: [
             {
-                label: "Heart Rate (BPM)",
+                label: 'Heart Rate (BPM)',
                 data: [85, 95, 110, 130, 140, 125, 100], // Example heart rate over time
-                borderColor: "#5163FC",
-                backgroundColor: "#3945b0",
+                borderColor: '#5163FC',
+                backgroundColor: '#3945b0',
                 borderWidth: 2,
                 tension: 0.4, // Smooths out the line
-            }
-        ]
+            },
+        ],
     };
 
     const options = {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-            legend: { position: "bottom" },
-            tooltip: { enabled: true }
+            legend: { position: 'bottom' },
+            tooltip: { enabled: true },
         },
         scales: {
             y: {
                 beginAtZero: false,
                 min: 60,
-                max: 160
-            }
-        }
+                max: 160,
+            },
+        },
     };
 
     return (

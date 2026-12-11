@@ -27,6 +27,17 @@ The web app runs at http://localhost:5173. It needs the API and a MongoDB databa
 | `PORT`         | API     | `3000`                  |
 | `VITE_API_URL` | web     | `http://localhost:3000` |
 
+## Code style
+
+ESLint Stylistic formats JavaScript and Prettier formats everything else (CSS, JSON, Markdown, YAML), the same setup as Frontpage.
+
+```sh
+npm run lint          # lint, including layout
+npm run format        # fix formatting
+npm run format:check  # what CI runs
+git config blame.ignoreRevsFile .git-blame-ignore-revs  # once per clone: blame skips the big reformat
+```
+
 ## Run the API
 
 Instructions follow in a later change (HWA-13).

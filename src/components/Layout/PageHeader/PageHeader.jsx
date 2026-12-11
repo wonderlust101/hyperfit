@@ -1,10 +1,10 @@
-import React, {createContext, useContext} from 'react';
+import {createContext, useContext} from 'react';
 import {Link} from 'react-router-dom';
 import {useSelector} from 'react-redux';
 import HeaderProfile from '@/components/Layout/PageHeader/HeaderProfile';
 import BackIcon from '@/components/Icons/BackIcon';
 import {formatDate} from '@/utils/formatter.js';
-import './PageHeader.scss'
+import './PageHeader.scss';
 
 const PageHeaderContext = createContext(null);
 
@@ -13,12 +13,12 @@ function PageHeader({pageTitle, showBack, backTarget}) {
         <PageHeaderContext.Provider value={{pageTitle, showBack, backTarget}}>
             <section className="page-header">
                 {pageTitle === 'Dashboard' ? (
-                    <HomeTitle/>
+                    <HomeTitle />
                 ) : (
-                    <SectionTitle/>
+                    <SectionTitle />
                 )}
 
-                <HeaderProfile/>
+                <HeaderProfile />
             </section>
         </PageHeaderContext.Provider>
     );
@@ -34,7 +34,7 @@ function HomeTitle() {
                 <p>Today is <span className="page-header__date">{formatDate(new Date())}</span></p>
             </div>
 
-            {/*<HomeOptions/>*/}
+            {/* <HomeOptions/> */}
         </div>
     );
 }
@@ -46,7 +46,7 @@ function SectionTitle() {
         <div className="flex flex-justify-items gap-1">
             {showBack && (
                 <Link className="page-header__back" to={backTarget ? backTarget : -1}>
-                    <BackIcon/>
+                    <BackIcon />
                 </Link>
             )}
 

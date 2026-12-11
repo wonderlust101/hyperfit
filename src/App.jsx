@@ -28,36 +28,37 @@ function App() {
     return (
         <BrowserRouter basename={basename}>
             <Routes>
-                <Route element={<AuthenticationLayout/>}>
-                    <Route path="login" element={<Login/>}/>
-                    <Route path="register" element={<Register/>}/>
-                    <Route path="forgot-password" element={<ForgetPassword/>}/>
-                    <Route path="create-new-password" element={<CreateNewPassword/>}/>
+                <Route element={<AuthenticationLayout />}>
+                    <Route path="login" element={<Login />} />
+                    <Route path="register" element={<Register />} />
+                    <Route path="forgot-password" element={<ForgetPassword />} />
+                    <Route path="create-new-password" element={<CreateNewPassword />} />
                 </Route>
 
                 <Route element={
                     <ProtectedRoute>
-                        <AppLayout/>
+                        <AppLayout />
                     </ProtectedRoute>
-                }>
-                    <Route path="/" element={<Dashboard/>}/>
+                }
+                >
+                    <Route path="/" element={<Dashboard />} />
 
-                    <Route path="/workout" element={<Workout/>}/>
-                    <Route path="/workout/exercises" element={<ExercisesList/>}/>
-                    <Route path="/workout/exercises/:id" element={<ExercisesDetails/>}/>
+                    <Route path="/workout" element={<Workout />} />
+                    <Route path="/workout/exercises" element={<ExercisesList />} />
+                    <Route path="/workout/exercises/:id" element={<ExercisesDetails />} />
 
-                    <Route path="/workout/routines" element={<RoutinesList/>}/>
-                    <Route path="/workout/routines/create" element={<CreateRoutines/>}/>
-                    <Route path="/workout/routines/:id" element={<RoutineDetails/>}/>
+                    <Route path="/workout/routines" element={<RoutinesList />} />
+                    <Route path="/workout/routines/create" element={<CreateRoutines />} />
+                    <Route path="/workout/routines/:id" element={<RoutineDetails />} />
 
-                    <Route path="/workout/session/:id" element={<WorkoutSession/>}/>
-                    <Route path="/workout/summary/:id" element={<WorkoutSummary/>}/>
+                    <Route path="/workout/session/:id" element={<WorkoutSession />} />
+                    <Route path="/workout/summary/:id" element={<WorkoutSummary />} />
 
-                    <Route path="/user-profile" element={<UserProfile/>}/>
+                    <Route path="/user-profile" element={<UserProfile />} />
                 </Route>
             </Routes>
         </BrowserRouter>
-    )
+    );
 }
 
-export default App
+export default App;

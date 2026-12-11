@@ -1,9 +1,9 @@
 const initialState = {
-    searchTerm     : '',
+    searchTerm: '',
     selectedFilters: {},
-    currentPage    : 1,
-    totalPages     : 1,
-    itemsPerPage   : 30,
+    currentPage: 1,
+    totalPages: 1,
+    itemsPerPage: 30,
 };
 
 export default function itemSearchReducer(state = initialState, action) {
@@ -26,8 +26,8 @@ export default function itemSearchReducer(state = initialState, action) {
                 ...state,
                 selectedFilters: {
                     ...state.selectedFilters,
-                    [groupName]: updatedGroup
-                }
+                    [groupName]: updatedGroup,
+                },
             };
         }
 

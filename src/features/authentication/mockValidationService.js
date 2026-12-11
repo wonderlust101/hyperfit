@@ -4,10 +4,10 @@ import {
     firstNameValidation,
     lastNameValidation,
     newEmailValidation,
-    emailValidation, 
-    passwordValidation
+    emailValidation,
+    passwordValidation,
 } from './authentication.js';
-import {fetchUser} from "@/api/usersApi";
+import {fetchUser} from '@/api/usersApi';
 
 export const validateUserCreateDTO = async (userDTO) => {
     let errors = {};
@@ -41,7 +41,7 @@ export const validateUserLogInDTO = async (userDTO) => {
                 errors.email = {error: true, message: ''};
                 errors.password = {error: true, message: 'Invalid credentials'};
             }
-        } catch (error) {
+        } catch {
             errors.server = {error: true, message: 'Server connection error'};
         }
     }

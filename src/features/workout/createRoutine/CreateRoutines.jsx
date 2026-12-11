@@ -10,9 +10,9 @@ import MultiColumnList from '@/components/MultiColumnList/index.js';
 import Button from '@/components/Button/index.js';
 import LoginIcon from '@/components/Icons/LoginIcon/index.js';
 import ExerciseOrder from '@/features/workout/components/ExerciseOrder';
-import useCreateRoutine from "./useCreateRoutine.jsx";
-import OptionSelect from "@/components/Form/OptionSelect/index.js";
-import ImageUpload from "@/components/Form/ImageUpload/ImageUpload.jsx";
+import useCreateRoutine from './useCreateRoutine.jsx';
+import OptionSelect from '@/components/Form/OptionSelect/index.js';
+import ImageUpload from '@/components/Form/ImageUpload/ImageUpload.jsx';
 
 function CreateRoutines() {
     const {
@@ -21,12 +21,12 @@ function CreateRoutines() {
         setRoutine,
         itemDetails,
         handleCreateRoutine,
-        handleImageUpload
+        handleImageUpload,
     } = useCreateRoutine();
 
     return (
         <>
-            <PageHeader pageTitle="Create Workout Routine" showBack={true}/>
+            <PageHeader pageTitle="Create Workout Routine" showBack={true} />
 
             <TwoColumns>
                 <TwoColumns.Column>
@@ -82,12 +82,12 @@ function CreateRoutines() {
                                 />
 
                                 <RadioInput
-                                    label={"Select Routine Difficulty:"}
+                                    label="Select Routine Difficulty:"
                                     onChange={(value) =>
                                         setRoutine((prev) => (
                                             {...prev, level: value}
                                         ))}
-                                    options={["Beginner", "Intermediate", "Advance"]}
+                                    options={['Beginner', 'Intermediate', 'Advance']}
                                     error={errors.difficulty?.error}
                                     errorText={errors.difficulty?.message}
                                     isRequired={true}
@@ -110,7 +110,7 @@ function CreateRoutines() {
                                         'Chest & Shoulders',
                                         'Back & Arms',
                                         'Legs & Glutes',
-                                        'Core'
+                                        'Core',
                                     ]}
                                 />
 
@@ -131,7 +131,7 @@ function CreateRoutines() {
                                     />
                                 </section>
 
-                                <ItemDetails columns={3} details={itemDetails}/>
+                                <ItemDetails columns={3} details={itemDetails} />
 
                                 <Button
                                     color="blue"
@@ -139,7 +139,7 @@ function CreateRoutines() {
                                     type="submit"
                                     onClick={handleCreateRoutine}
                                 >
-                                    <LoginIcon/>
+                                    <LoginIcon />
                                     Create New Workout Routine
                                 </Button>
                             </Form>

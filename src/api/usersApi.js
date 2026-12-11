@@ -6,12 +6,14 @@ export const fetchUser = async () => {
 
         if (!response.ok) {
             console.error(`Status: ${response.status}`);
+
             return null;
         }
 
         return await response.json();
     } catch (error) {
         console.error('Error:', error);
+
         return null;
     }
 };
@@ -26,12 +28,14 @@ export const createUser = async (newUser) => {
 
         if (!response.ok) {
             console.error(`Status: ${response.status} - Unable to create user`);
+
             return null;
         }
-        
+
         return await response.json();
     } catch (error) {
         console.error('Error creating user:', error);
+
         return null;
     }
 };

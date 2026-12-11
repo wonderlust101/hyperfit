@@ -1,14 +1,14 @@
 const savedUser = JSON.parse(sessionStorage.getItem('user'));
 
 const initialState = {
-    user: savedUser || null
+    user: savedUser || null,
 };
 
 export default function authReducer(state = initialState, action) {
     switch (action.type) {
-        case "login":
+        case 'login':
             return { ...state, user: action.payload };
-        case "logout":
+        case 'logout':
             return { ...state, user: null };
         default:
             return state;

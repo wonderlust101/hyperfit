@@ -1,4 +1,4 @@
-import ExerciseCard from "@/features/workout/components/ExerciseCard";
+import ExerciseCard from '@/features/workout/components/ExerciseCard';
 
 const ExerciseOrderSection = ({type, routine}) => {
     return (
@@ -14,7 +14,7 @@ const ExerciseOrderSection = ({type, routine}) => {
                 ))}
             </ul>
         </>
-    )
-}
+    );
+};
 
 export default ExerciseOrderSection;

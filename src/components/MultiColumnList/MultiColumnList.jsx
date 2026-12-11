@@ -1,4 +1,4 @@
-import './MultiColumnList.scss'
+import './MultiColumnList.scss';
 
 export default function MultiColumnList({dataName, data, emptyString = ''}) {
     const dataArray = Array.isArray(data) ? data : [data];

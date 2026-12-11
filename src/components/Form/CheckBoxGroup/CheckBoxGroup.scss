@@ -1,12 +1,12 @@
 .check-box-group {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 
-  &__label {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.10rem !important;
-    letter-spacing: 0.00625rem;
-    color: #1D1D1B;
-  }
+    &__label {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.1rem !important;
+        letter-spacing: 0.00625rem;
+        color: #1d1d1b;
+    }
 }

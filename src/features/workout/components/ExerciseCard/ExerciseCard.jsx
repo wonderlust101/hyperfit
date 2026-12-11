@@ -3,9 +3,9 @@ import {Link} from 'react-router-dom';
 import Card from '@/components/Card';
 import ExerciseCardContent from './ExerciseCardContent.jsx';
 
-import './ExerciseCard.scss'
-import {useEffect, useState} from "react";
-import {fetchExerciseById} from "@/api/exerciseApi.js";
+import './ExerciseCard.scss';
+import {useEffect, useState} from 'react';
+import {fetchExerciseById} from '@/api/exerciseApi.js';
 
 function ExerciseCard({type, exercise, index}) {
     const [matchedExercise, setMatchedExercise] = useState(null);
@@ -15,21 +15,22 @@ function ExerciseCard({type, exercise, index}) {
         const getExercise = async () => {
             try {
                 const data = await fetchExerciseById(exercise.workoutId);
+
                 if (data) {
                     setMatchedExercise(data);
                 } else {
                     console.error(`Exercise with ID ${exercise.workoutId} not found.`);
                 }
             } catch (error) {
-                console.error("Error fetching exercise:", error);
+                console.error('Error fetching exercise:', error);
             } finally {
                 setLoading(false);
             }
         };
 
-        if (exercise.workoutId) getExercise();
+        if (exercise.workoutId)
+            getExercise();
     }, [exercise.workoutId]);
-
 
     if (loading) {
         return (
@@ -46,6 +47,7 @@ function ExerciseCard({type, exercise, index}) {
             </Card>
         );
     }
+
     return (
         <li>
             <Link to={`/workout/exercises/${exercise.workoutId}`}>

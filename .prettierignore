@@ -1,0 +1,12 @@
+# ESLint Stylistic formats these (Prettier would put a brace-free if body on the same line)
+*.js
+*.jsx
+*.cjs
+*.mjs
+dist
+package-lock.json
+server/Data
+coverage
+playwright-report
+test-results
+.superpowers

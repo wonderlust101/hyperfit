@@ -3,15 +3,16 @@
 @use '../abstract/index' as a;
 
 body {
-  background-color: #F8F8F8;
+    background-color: #f8f8f8;
 }
 
 ul,
 ol {
-  list-style: none;
+    list-style: none;
 }
 
-img, video {
-  border-radius: 0.25rem;
-  width: 100%;
+img,
+video {
+    border-radius: 0.25rem;
+    width: 100%;
 }

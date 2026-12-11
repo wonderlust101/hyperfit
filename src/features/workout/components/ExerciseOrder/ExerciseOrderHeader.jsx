@@ -1,4 +1,4 @@
-import {formatTimeToString, toTitle} from "@/utils/formatter.js";
+import {formatTimeToString, toTitle} from '@/utils/formatter.js';
 
 const ExerciseOrderHeader = ({type, routine, hasExercises}) => {
     return (
@@ -17,7 +17,7 @@ const ExerciseOrderHeader = ({type, routine, hasExercises}) => {
                 </strong>
             </p>
         </div>
-    )
-}
+    );
+};
 
 export default ExerciseOrderHeader;

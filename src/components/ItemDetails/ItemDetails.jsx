@@ -1,4 +1,3 @@
-import React from 'react';
 import './ItemDetails.scss';
 
 function ItemDetails({details}) {

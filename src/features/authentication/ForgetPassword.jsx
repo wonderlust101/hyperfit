@@ -11,15 +11,14 @@ function ForgetPassword() {
     const [setQuote, setImage] = useOutletContext();
 
     const [email, setEmail] = useState('');
-    const [errors, setErrors] = useState({})
+    const [errors, setErrors] = useState({});
 
     useEffect(() => {
-        setImage('/images/forgot-password.jpg')
-        setQuote('"Let’s get you back on track!"')
+        setImage('/images/forgot-password.jpg');
+        setQuote('"Let’s get you back on track!"');
 
         document.title = 'Forgot Password | HyperFit';
     }, []);
-
 
     const handleSendEmail = async (e) => {
         e.preventDefault();
@@ -31,11 +30,14 @@ function ForgetPassword() {
 
         // Validate Form Inputs using Mock Service
         const newErrors = await validateEmailDTO(emailDTO);
+
         setErrors(newErrors);
 
         const isValid = Object.keys(newErrors).length === 0;
+
         if (!isValid) {
             console.log('Form not submitted: Invalid Fields');
+
             return;
         }
 
@@ -68,7 +70,7 @@ function ForgetPassword() {
                 />
 
                 <Button color="blue" size="full-width" type="submit">
-                    <LoginIcon/>
+                    <LoginIcon />
                     Send Email
                 </Button>
             </Form>

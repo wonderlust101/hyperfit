@@ -6,7 +6,7 @@ export default function useWorkoutTimer() {
     const dispatch = useDispatch();
     const timerRef = useRef(null);
 
-    const {workoutState,} = useSelector(state => state.workoutSession);
+    const {workoutState} = useSelector((state) => state.workoutSession);
 
     const {
         isPaused,
@@ -17,15 +17,17 @@ export default function useWorkoutTimer() {
         currentSet,
         isBreak,
         currentExerciseDuration,
-        allExercises
+        allExercises,
     } = workoutState;
 
     useEffect(() => {
-        if (isPaused || allExercises.length === 0) return;
+        if (isPaused || allExercises.length === 0)
+            return;
 
         timerRef.current = setInterval(() => {
             if (timeRemaining <= 0) {
                 clearInterval(timerRef.current);
+
                 return;
             }
 
@@ -56,12 +58,12 @@ export default function useWorkoutTimer() {
                             phase: currentExercise.phase,
                             workoutId: currentExercise.workoutId,
                             duration: currentExercise.duration,
-                            sets: currentExercise.sets
+                            sets: currentExercise.sets,
                         }));
-
 
                         if (updatedIndex < allExercises.length) {
                             const next = allExercises[updatedIndex];
+
                             updatedPhase = next.phase;
                             updatedRemaining = next.duration / next.sets;
                         }
@@ -83,9 +85,8 @@ export default function useWorkoutTimer() {
                 currentExerciseDuration: !updatedIsBreak && updatedIndex < allExercises.length
                     ? allExercises[updatedIndex].duration / allExercises[updatedIndex].sets
                     : currentExerciseDuration,
-                exercisesCompleted: updatedExercisesCompleted
+                exercisesCompleted: updatedExercisesCompleted,
             }));
-
         }, 1000);
 
         return () => clearInterval(timerRef.current);

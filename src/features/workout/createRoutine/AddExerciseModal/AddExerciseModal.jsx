@@ -1,19 +1,19 @@
-import React, {useEffect, useState} from "react";
+import {useEffect, useState} from 'react';
 
-import Card from "@/components/Card";
-import ItemSearch from "@/components/ItemSearch";
-import Tag from "@/components/Tag";
-import Button from "@/components/Button";
-import Form from "@/components/Form"
-import TextInput from "@/components/Form/TextInput";
-import BackIcon from "@/components/Icons/BackIcon/index.js";
+import Card from '@/components/Card';
+import ItemSearch from '@/components/ItemSearch';
+import Tag from '@/components/Tag';
+import Button from '@/components/Button';
+import Form from '@/components/Form';
+import TextInput from '@/components/Form/TextInput';
+import BackIcon from '@/components/Icons/BackIcon/index.js';
 
-import './AddExerciseModal.scss'
-import {fetchExercises} from "@/api/exerciseApi.js";
+import './AddExerciseModal.scss';
+import {fetchExercises} from '@/api/exerciseApi.js';
 
 const exerciseFilters = [
     {
-        label  : 'Goal',
+        label: 'Goal',
         id: 'goal',
         options: [
             'Cardio Endurance',
@@ -22,50 +22,51 @@ const exerciseFilters = [
             'Muscle Building',
             'Rehabilitation',
             'Weight Loss',
-        ]
+        ],
     },
     {
-        label  : 'Muscle Group',
+        label: 'Muscle Group',
         id: 'targetMuscle',
         options: [
             'Full Body',
             'Chest & Shoulders',
             'Back & Arms',
             'Legs & Glutes',
-            'Core'
-        ]
+            'Core',
+        ],
     },
     {
-        label  : 'Difficulty',
+        label: 'Difficulty',
         id: 'level',
         options: [
             'Beginner',
             'Intermediate',
-            'Advanced'
-        ]
-    }
-]
+            'Advanced',
+        ],
+    },
+];
 
 export default function AddExerciseModal({modalType, setModalType, setRoutine}) {
     const [showReps, setShowReps] = useState(false);
     const [newExercise, setNewExercise] = useState();
     const [reps, setReps] = useState('');
     const [sets, setSets] = useState('');
-    const [breakDuration, setBreakDuration] = useState('')
+    const [breakDuration, setBreakDuration] = useState('');
     const [exercisesList, setExercisesList] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [, setLoading] = useState(true);
 
     useEffect(() => {
         const getExercises = async () => {
             try {
                 const data = await fetchExercises();
+
                 if (data) {
                     setExercisesList(data);
                 } else {
-                    console.error("No exercises found.");
+                    console.error('No exercises found.');
                 }
             } catch (error) {
-                console.error("Error fetching exercises:", error);
+                console.error('Error fetching exercises:', error);
             } finally {
                 setLoading(false);
             }
@@ -78,31 +79,32 @@ export default function AddExerciseModal({modalType, setModalType, setRoutine}) 
         e.preventDefault();
 
         const exerciseDuration = Math.round(
-            ((newExercise.duration / 10) * reps) * sets + breakDuration * (sets - 1)
+            ((newExercise.duration / 10) * reps) * sets + breakDuration * (sets - 1),
         );
         const totalCaloriesMin = Math.round(
-            ((newExercise.caloriesMin / 10) * reps) * sets
+            ((newExercise.caloriesMin / 10) * reps) * sets,
         );
         const totalCaloriesMax = Math.round(
-            ((newExercise.caloriesMax / 10) * reps) * sets
+            ((newExercise.caloriesMax / 10) * reps) * sets,
         );
 
         const newSet = {
-            workoutId    : newExercise.id,
-            reps         : parseInt(reps),
-            sets         : parseInt(sets),
+            workoutId: newExercise.id,
+            reps: parseInt(reps),
+            sets: parseInt(sets),
             breakDuration: parseInt(breakDuration),
-            duration     : exerciseDuration,
-            calories     : {min: totalCaloriesMin, max: totalCaloriesMax},
-        }
+            duration: exerciseDuration,
+            calories: {min: totalCaloriesMin, max: totalCaloriesMax},
+        };
 
         setRoutine((prev) => {
             const updatedEquipment = [...prev.equipment];
 
             newExercise.equipment.forEach((item) => {
                 const existingIndex = updatedEquipment.findIndex(
-                    (equipment) => equipment.name === item
+                    (equipment) => equipment.name === item,
                 );
+
                 if (existingIndex !== -1) {
                     updatedEquipment[existingIndex] = {
                         ...updatedEquipment[existingIndex],
@@ -110,7 +112,7 @@ export default function AddExerciseModal({modalType, setModalType, setRoutine}) 
                     };
                 } else {
                     updatedEquipment.push({
-                        name : item,
+                        name: item,
                         count: 1,
                     });
                 }
@@ -118,30 +120,30 @@ export default function AddExerciseModal({modalType, setModalType, setRoutine}) 
 
             return {
                 ...prev,
-                exercises    : {
+                exercises: {
                     ...prev.exercises,
                     [modalType]: {
                         ...prev.exercises[modalType],
                         duration: prev.exercises[modalType].duration + exerciseDuration,
-                        set     : [...prev.exercises[modalType].set, newSet],
+                        set: [...prev.exercises[modalType].set, newSet],
                     },
                 },
-                calories     : {
+                calories: {
                     min: prev.calories.min + totalCaloriesMin,
                     max: prev.calories.max + totalCaloriesMax,
                 },
-                duration     : prev.duration + exerciseDuration,
+                duration: prev.duration + exerciseDuration,
                 exerciseCount: ++prev.exerciseCount,
-                equipment    : updatedEquipment,
-            }
+                equipment: updatedEquipment,
+            };
         });
 
-        setModalType('')
+        setModalType('');
     }
 
     function handleSetReps(exerciseData) {
         setNewExercise(exerciseData);
-        setShowReps(true)
+        setShowReps(true);
     }
 
     return (
@@ -153,7 +155,7 @@ export default function AddExerciseModal({modalType, setModalType, setRoutine}) 
                             className="add-exercise-modal__back"
                             onClick={() => setShowReps(false)}
                         >
-                            <BackIcon/>
+                            <BackIcon />
                         </div>
                         <h2>Set the number of reps, sets and break duration:</h2>
                     </div>
@@ -161,13 +163,13 @@ export default function AddExerciseModal({modalType, setModalType, setRoutine}) 
                     <div className="item-search-row">
                         <div
                             className="item-search-row__container"
-                            style={{gridTemplateColumns: `2.5fr repeat(5, 1fr)`}}
+                            style={{gridTemplateColumns: '2.5fr repeat(5, 1fr)'}}
                         >
                             <div className="item-search-row__item">
-                                <img className="item-search-row__image" src={newExercise.image} alt={newExercise.name}/>
+                                <img className="item-search-row__image" src={newExercise.image} alt={newExercise.name} />
                                 <p>{newExercise.name}</p>
                             </div>
-                            <AddExerciseModalRow data={newExercise}/>
+                            <AddExerciseModalRow data={newExercise} />
                         </div>
                     </div>
 
@@ -216,7 +218,7 @@ export default function AddExerciseModal({modalType, setModalType, setRoutine}) 
                             className="add-exercise-modal__back"
                             onClick={() => setModalType('')}
                         >
-                            <BackIcon/>
+                            <BackIcon />
                         </div>
                         <h2>Add an exercise to the {modalType} List:</h2>
                     </div>
@@ -224,15 +226,19 @@ export default function AddExerciseModal({modalType, setModalType, setRoutine}) 
                         data={exercisesList}
                         filters={exerciseFilters}
                         columns={['Category', 'Muscle Group', 'Equipment', 'Difficulty', 'Calories Burn', '']}
-                        rowFormat={(data) => <AddExerciseModalRow data={data} setReps={true}
-                                                                  handleSetReps={handleSetReps}/>}
+                        rowFormat={(data) => (
+                            <AddExerciseModalRow
+                                data={data}
+                                setReps={true}
+                                handleSetReps={handleSetReps}
+                            />
+                        )}
                         itemsPerPage={12}
                     />
                 </Card>
             )}
         </div>
-    )
-        ;
+    );
 }
 
 function AddExerciseModalRow({data, setReps, handleSetReps}) {
@@ -241,7 +247,7 @@ function AddExerciseModalRow({data, setReps, handleSetReps}) {
             <p><span>Exercise Type: </span>{data.exerciseType}</p>
             <p><span>Target Muscle: </span>{data.targetMuscle}</p>
             <p><span>Equipment: </span>{data.equipment[0]}</p>
-            <Tag tagTitle={data.level} color={data.level.toLowerCase()} size="large"/>
+            <Tag tagTitle={data.level} color={data.level.toLowerCase()} size="large" />
             <p>
                 <span>Calories Per Rep: </span>{((data.caloriesMax + data.caloriesMin) / 2).toFixed(0)} cal
             </p>

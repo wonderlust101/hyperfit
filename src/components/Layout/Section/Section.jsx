@@ -1,4 +1,3 @@
-import section from '@/components/Layout/Section/index.js';
 import './Section.scss';
 
 export default function Section({children, title, tip}) {
@@ -26,5 +25,5 @@ Section.Column = function Section({children}) {
         <div>
             {children}
         </div>
-    )
-}
+    );
+};

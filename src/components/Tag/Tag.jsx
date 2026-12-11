@@ -1,5 +1,4 @@
-import React from 'react';
-import './Tag.scss'
+import './Tag.scss';
 
 function Tag({tagTitle, color, size}) {
     return (

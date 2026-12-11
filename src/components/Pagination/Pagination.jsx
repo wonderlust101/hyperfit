@@ -21,7 +21,7 @@ export default function Pagination() {
                 typeof page === 'number' ? (
                     <Button
                         key={index}
-                        color={page === currentPage ? "active" : "white"}
+                        color={page === currentPage ? 'active' : 'white'}
                         size="pagination"
                         onClick={() => setPage(page)}
                     >

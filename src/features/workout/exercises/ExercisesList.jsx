@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 
 import Section from '@/components/Layout/Section';
 import Card from '@/components/Card';
@@ -6,19 +6,19 @@ import ItemSearch from '@/components/ItemSearch';
 import Tag from '@/components/Tag';
 import PageHeader from '@/components/Layout/PageHeader';
 
-import {useNavigate} from "react-router-dom";
-import {fetchExercises} from "@/api/exerciseApi.js";
-import LoadingScreen from "@/components/LoadingScreen/index.js";
+import {useNavigate} from 'react-router-dom';
+import {fetchExercises} from '@/api/exerciseApi.js';
+import LoadingScreen from '@/components/LoadingScreen/index.js';
 
 const exerciseFilters = [
     {
-        label  : 'Category',
-        id     : 'exerciseType',
-        options: ['Strength', 'Mobility', 'Conditioning']
+        label: 'Category',
+        id: 'exerciseType',
+        options: ['Strength', 'Mobility', 'Conditioning'],
     },
     {
-        label  : 'Muscle Group',
-        id     : 'targetMuscle',
+        label: 'Muscle Group',
+        id: 'targetMuscle',
         options: [
             'Abductors',
             'Abs',
@@ -42,33 +42,34 @@ const exerciseFilters = [
             'Shoulders',
             'Traps',
             'Triceps',
-        ]
+        ],
     },
     {
-        label  : 'Difficulty',
+        label: 'Difficulty',
         id: 'level',
         options: [
             'Beginner',
             'Intermediate',
-            'Advanced'
-        ]
-    }
-]
+            'Advanced',
+        ],
+    },
+];
 
 function ExercisesList() {
     const navigate = useNavigate();
 
     const [exercisesList, setExercisesList] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const [error] = useState(null);
 
     useEffect(() => {
         const loadExercise = async () => {
             try {
                 const data = await fetchExercises();
+
                 setExercisesList(data);
             } catch (error) {
-                console.error("Failed to fetch from API:", error);
+                console.error('Failed to fetch from API:', error);
             } finally {
                 setLoading(false);
             }
@@ -77,13 +78,18 @@ function ExercisesList() {
         loadExercise();
     }, []);
 
-    if (loading) return <LoadingScreen/>;
-    if (error) return <p>Error: {error}</p>;
-    if (!exercisesList) return <p>Exercise not found</p>;
+    if (loading)
+        return <LoadingScreen />;
+
+    if (error)
+        return <p>Error: {error}</p>;
+
+    if (!exercisesList)
+        return <p>Exercise not found</p>;
 
     return (
         <>
-            <PageHeader pageTitle="View Exercises" showBack={true} backTarget="/workout"/>
+            <PageHeader pageTitle="View Exercises" showBack={true} backTarget="/workout" />
 
             <Section>
                 <Card>
@@ -91,7 +97,7 @@ function ExercisesList() {
                         filters={exerciseFilters}
                         data={exercisesList}
                         columns={['Category', 'Muscle Group', 'Equipment', 'Difficulty', 'Calories Burn']}
-                        rowFormat={(data) => <ExerciseSearchRow data={data}/>}
+                        rowFormat={(data) => <ExerciseSearchRow data={data} />}
                         onDataClick={(itemData) => navigate(`${itemData.id}`)}
                     />
                 </Card>
@@ -106,7 +112,7 @@ function ExerciseSearchRow({data}) {
             <p><span>Exercise Type: </span>{data.exerciseType}</p>
             <p><span>Target Muscle: </span>{data.targetMuscle}</p>
             <p><span>Equipment: </span>{data.equipment[0]}</p>
-            <Tag tagTitle={data.level} color={data.level.toLowerCase()} size="large"/>
+            <Tag tagTitle={data.level} color={data.level.toLowerCase()} size="large" />
             <p>
                 <span>Calories Per Rep: </span>{((data.caloriesMax + data.caloriesMin) / 2).toFixed(0)} cal
             </p>

@@ -14,7 +14,8 @@ export default function TextInput({id, type, variant, label, error, errorText, v
                 id={id}
                 type={type}
                 value={value}
-                onChange={onChange}/>
+                onChange={onChange}
+            />
 
             {error && <p className="text-input__status">{errorText}</p>}
         </div>

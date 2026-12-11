@@ -1,3 +1,3 @@
-import AddExerciseModal from "./AddExerciseModal";
+import AddExerciseModal from './AddExerciseModal';
 
 export default AddExerciseModal;

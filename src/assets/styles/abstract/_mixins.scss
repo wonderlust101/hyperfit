@@ -1,6 +1,6 @@
 // Various mixins used in the project
 @use 'breakpoints' as b;
-@use "sass:map";
+@use 'sass:map';
 
 // Purpose: Creates a media query for a given breakpoint size.
 //
@@ -9,11 +9,10 @@
 //
 // Return: Outputs a media query with a minimum width for the specified breakpoint.
 @mixin breakpoint($size) {
-  @media (max-width: map.get(b.$breakpoints, $size)) {
-    @content
-  }
+    @media (max-width: map.get(b.$breakpoints, $size)) {
+        @content;
+    }
 }
-
 
 // Purpose: Sets the grid area for the child elements within a grid container and generates the corresponding
 // grid-template-areas property.
@@ -24,15 +23,15 @@
 // Return: Assigns grid-area properties to the nth-child elements of the container. Generates the
 // grid-template-areas property, arranging each area name in a new line.
 @mixin set-grid-areas($areas...) {
-  $count: 1;
-  $grid-template: '';
+    $count: 1;
+    $grid-template: '';
 
-  @each $area in $areas {
-    & > :nth-child(#{$count}) {
-      grid-area: #{$area};
+    @each $area in $areas {
+        & > :nth-child(#{$count}) {
+            grid-area: #{$area};
+        }
+        $grid-template: "#{$grid-template} '#{$area}'";
+        $count: $count + 1;
     }
-    $grid-template: '#{$grid-template} \'#{$area}\'';
-    $count: $count + 1;
-  }
-  grid-template-areas: #{$grid-template};
+    grid-template-areas: #{$grid-template};
 }
