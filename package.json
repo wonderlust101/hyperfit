@@ -13,7 +13,8 @@
         "format:check": "prettier --check .",
         "test": "vitest run",
         "test:watch": "vitest",
-        "api": "node --watch server/server.cjs"
+        "api": "node --watch server/server.cjs",
+        "db:seed": "node server/scripts/seed.cjs"
     },
     "dependencies": {
         "@reduxjs/toolkit": "^2.6.1",

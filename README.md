@@ -38,6 +38,22 @@ npm run format:check  # what CI runs
 git config blame.ignoreRevsFile .git-blame-ignore-revs  # once per clone: blame skips the big reformat
 ```
 
+## Run it with Docker
+
+Runs MongoDB (a single-node replica set), the API and the web app, with the source mounted so edits reload.
+
+```sh
+cp .env.example .env
+docker compose up -d --wait               # mongo, api (port 3000) and web (port 5173)
+docker compose exec api npm run db:seed   # load the 1,986 exercises and 5 routines
+```
+
+Open http://localhost:5173. Stop with `docker compose down` (`down -v` also deletes the database).
+
+- After changing dependencies, rebuild with fresh `node_modules`: `docker compose up -d --build --renew-anon-volumes --wait`
+- Ports bind to `127.0.0.1` only, because this MongoDB has no password. From the host, connect with `mongodb://localhost:27017/?directConnection=true`
+- `db:seed` deletes and reloads the exercises, routines and counters. It refuses any host other than `localhost`, `127.0.0.1` or `mongo`
+
 ## Run the API
 
 The API needs a MongoDB **replica set** (its routes use transactions). With one running locally (for example the Docker stack's `mongo`), start it with:
