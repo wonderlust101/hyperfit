@@ -34,6 +34,9 @@ export default defineConfig({
                 test: {
                     name: 'server',
                     environment: 'node',
+                    // The first run downloads mongod inside beforeAll, which overruns the 10 s default.
+                    hookTimeout: 60_000,
+                    testTimeout: 60_000,
                     include: ['server/**/*.test.js'],
                 },
             },

@@ -40,7 +40,27 @@ git config blame.ignoreRevsFile .git-blame-ignore-revs  # once per clone: blame 
 
 ## Run the API
 
-Instructions follow in a later change (HWA-13).
+The API needs a MongoDB **replica set** (its routes use transactions). With one running locally (for example the Docker stack's `mongo`), start it with:
+
+```sh
+cp .env.example .env   # once; MONGODB_URI points at localhost:27017
+npm run api            # node --watch server/server.cjs
+```
+
+It exits with code 1 and a message if `MONGODB_URI` is missing or the database can't be reached.
+
+## Tests
+
+```sh
+npm test          # client (jsdom) and API tests; no database or Docker needed
+npm run test:watch
+```
+
+The API tests start an in-memory MongoDB replica set (mongodb-memory-server), which downloads a `mongod` binary on the first run. On Linux distributions without an official MongoDB build (such as Arch), set:
+
+```sh
+export MONGOMS_DISTRO=ubuntu-24.04
+```
 
 ## License
 
