@@ -1,6 +1,8 @@
+import {API_URL} from './config.js';
+
 export const fetchUser = async () => {
     try {
-        const response = await fetch(`http://localhost:3000/users`);
+        const response = await fetch(`${API_URL}/users`);
 
         if (!response.ok) {
             console.error(`Status: ${response.status}`);
@@ -16,7 +18,7 @@ export const fetchUser = async () => {
 
 export const createUser = async (newUser) => {
     try {
-        const response = await fetch('http://localhost:3000/users', {
+        const response = await fetch(`${API_URL}/users`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newUser),

@@ -1,6 +1,8 @@
+import {API_URL} from './config.js';
+
 export const fetchExercises = async () => {
     try {
-        const response = await fetch(`http://localhost:3000/exercises`);
+        const response = await fetch(`${API_URL}/exercises`);
 
         if (!response.ok) {
             console.error(`Status: ${response.status}`);
@@ -16,7 +18,7 @@ export const fetchExercises = async () => {
 
 export const fetchExerciseById = async (id) => {
     try {
-        const response = await fetch(`http://localhost:3000/exercises/${id}`);
+        const response = await fetch(`${API_URL}/exercises/${id}`);
 
         if (!response.ok) {
             console.error(`Status: ${response.status} - Exercise not found`);
@@ -36,7 +38,7 @@ export const createMultiExercise = async (exercises) => {
 
     try {
         const promises = exercises.map((exercise) =>
-            fetch(`http://localhost:3000/exercises`, {
+            fetch(`${API_URL}/exercises`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -69,7 +71,7 @@ export const createMultiExercise = async (exercises) => {
 
 export const createMultiExercisesTransaction = async (exercises) => {
     try {
-        const response = await fetch(`http://localhost:3000/exercises/bulk`, {
+        const response = await fetch(`${API_URL}/exercises/bulk`, {
             method : 'POST',
             headers: {'Content-Type': 'application/json'},
             body   : JSON.stringify(exercises)

@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local config and secrets
+.env
+.env.*
+!.env.example
+server/config.env
+
+# Test output
+coverage
+playwright-report
+test-results

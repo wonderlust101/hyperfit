@@ -1,3 +1,5 @@
+import {API_URL} from './config.js';
+
 export const saveWorkoutStats = async ({ userID, date, completedExercises }) => {
     try {
         const responses = await Promise.all(
@@ -17,7 +19,7 @@ export const saveWorkoutStats = async ({ userID, date, completedExercises }) => 
                     }
                 };
 
-                return fetch('http://localhost:3000/userData', {
+                return fetch(`${API_URL}/userData`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
