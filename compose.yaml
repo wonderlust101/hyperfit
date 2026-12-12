@@ -42,9 +42,9 @@ services:
       PORT: '3000'
     ports:
       - '127.0.0.1:3000:3000'
+    # Only the source is mounted: node_modules stays in the image, so Docker never creates a root-owned ./node_modules.
     volumes:
-      - .:/app
-      - /app/node_modules
+      - ./server:/app/server
     depends_on:
       mongo:
         condition: service_healthy
@@ -63,8 +63,10 @@ services:
     ports:
       - '127.0.0.1:5173:5173'
     volumes:
-      - .:/app
-      - /app/node_modules
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./index.html:/app/index.html
+      - ./vite.config.js:/app/vite.config.js
     healthcheck:
       <<: *node-healthcheck
       test: ['CMD', 'node', '-e', "require('net').connect(5173, '127.0.0.1').on('connect', () => process.exit(0)).on('error', () => process.exit(1))"]
