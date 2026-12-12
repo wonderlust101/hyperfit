@@ -1,13 +1,15 @@
+const { existsSync } = require('node:fs');
 const path = require('node:path');
 const { ObjectId } = require('mongodb');
 const { connectToServer, getDb, closeConnection } = require('../connect.cjs');
 
 const DATA_DIR = path.join(__dirname, '..', 'Data');
 
-const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', 'mongo']);
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
 
 // The seed deletes collections, so it only ever runs against a local or Docker database.
-function assertLocalUri(uri) {
+// `mongo` is the compose service name; only trust it inside a container (Docker creates /.dockerenv).
+function assertLocalUri(uri, { inContainer = existsSync('/.dockerenv') } = {}) {
     if (!uri)
         throw new Error('MONGODB_URI is not set');
 
@@ -21,7 +23,7 @@ function assertLocalUri(uri) {
 
     // A local host name is not enough: +srv looks up other hosts, and proxyHost tunnels the connection elsewhere.
     const isLocal = url?.protocol === 'mongodb:' &&
-        LOCAL_HOSTS.has(url.hostname) &&
+        (LOCAL_HOSTS.has(url.hostname) || (inContainer && url.hostname === 'mongo')) &&
         ![...url.searchParams.keys()].some((key) => key.toLowerCase() === 'proxyhost');
 
     if (!isLocal)

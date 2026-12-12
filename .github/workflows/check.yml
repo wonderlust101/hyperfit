@@ -25,11 +25,13 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      # The mongod version comes from mongodb-memory-server in the lockfile.
+      # The mongod it downloads is fixed by the mongodb-memory-server version, so other dependency bumps keep the cache.
+      - id: mongoms
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/mongodb-memory-server-core'].version")" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v6
         with:
           path: ~/.cache/mongodb-binaries
-          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: mongodb-binaries-${{ runner.os }}-mms-${{ steps.mongoms.outputs.version }}
       - run: npm ci
       - run: npm run format:check
       - run: npm run lint
