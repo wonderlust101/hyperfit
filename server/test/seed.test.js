@@ -55,6 +55,9 @@ describe('assertLocalUri', () => {
         'mongodb+srv://cluster0.example.mongodb.net/x',
         'mongodb://db.example.com:27017',
         'mongodb://localhost.example.com:27017',
+        'mongodb+srv://localhost/x',
+        'mongodb://localhost:27017/?proxyHost=db.example.com',
+        'mongodb://localhost:27017/?PROXYHOST=db.example.com',
     ])('refuses %s', (uri) => {
         expect(() => assertLocalUri(uri)).toThrow('Refusing to seed a non-local database');
     });

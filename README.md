@@ -50,7 +50,7 @@ docker compose exec api npm run db:seed   # load the 1,986 exercises and 5 routi
 
 Open http://localhost:5173. Stop with `docker compose down` (`down -v` also deletes the database).
 
-- The containers mount only the source folders (`server`, `src`, `public`, `index.html`, `vite.config.js`); `node_modules` lives in the image. After changing dependencies, rebuild: `docker compose up -d --build --wait`
+- The containers mount only the source folders (`server`, `src`, `public`, `index.html`, `vite.config.js`); `node_modules` lives in the image. After changing dependencies, rebuild: `docker compose up -d --build --wait`. If an edit to `index.html` or `vite.config.js` doesn't show up (some editors save by replacing the file), run `docker compose restart web`
 - Ports bind to `127.0.0.1` only, because this MongoDB has no password. From the host, connect with `mongodb://localhost:27017/?directConnection=true`
 - `db:seed` deletes and reloads the exercises, routines and counters. It refuses any host other than `localhost`, `127.0.0.1` or `mongo`
 

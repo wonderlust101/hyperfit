@@ -11,15 +11,20 @@ function assertLocalUri(uri) {
     if (!uri)
         throw new Error('MONGODB_URI is not set');
 
-    let hostname;
+    let url;
 
     try {
-        hostname = new URL(uri).hostname;
+        url = new URL(uri);
     } catch {
-        hostname = '';
+        url = null;
     }
 
-    if (!LOCAL_HOSTS.has(hostname))
+    // A local host name is not enough: +srv looks up other hosts, and proxyHost tunnels the connection elsewhere.
+    const isLocal = url?.protocol === 'mongodb:' &&
+        LOCAL_HOSTS.has(url.hostname) &&
+        ![...url.searchParams.keys()].some((key) => key.toLowerCase() === 'proxyhost');
+
+    if (!isLocal)
         throw new Error('Refusing to seed a non-local database');
 }
 
