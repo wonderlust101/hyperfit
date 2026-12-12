@@ -3,13 +3,18 @@ name: check
 on:
   pull_request:
     branches: [development, main]
+  # Also check what actually lands on the protected branches, so every commit there shows a result.
+  push:
+    branches: [development, main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
   group: check-${{ github.ref }}
-  cancel-in-progress: true
+  # Superseded PR pushes are cancelled; runs on development and main always finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -19,27 +24,32 @@ jobs:
     env:
       # Absolute: only actions/cache expands ~, mongodb-memory-server does not.
       MONGOMS_DOWNLOAD_DIR: /home/runner/.cache/mongodb-binaries
+    # Actions are pinned to commit SHAs (a moved tag can't change what runs); Dependabot updates them.
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
       # The mongod it downloads is fixed by the mongodb-memory-server version, so other dependency bumps keep the cache.
       - id: mongoms
         run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/mongodb-memory-server-core'].version")" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/mongodb-binaries
           key: mongodb-binaries-${{ runner.os }}-mms-${{ steps.mongoms.outputs.version }}
       - run: npm ci
+      # Known high or critical advisories in what ships (dev tooling is left to Dependabot).
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run format:check
       - run: npm run lint
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: playwright-report
