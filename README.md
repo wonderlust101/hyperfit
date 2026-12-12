@@ -70,7 +70,10 @@ It exits with code 1 and a message if `MONGODB_URI` is missing or the database c
 ```sh
 npm test          # client (jsdom) and API tests; no database or Docker needed
 npm run test:watch
+npm run test:e2e  # Playwright browser tests; starts Vite on 5173, or reuses one already running
 ```
+
+Before the first `test:e2e`, install the browser once with `npx playwright install chromium`.
 
 The API tests start an in-memory MongoDB replica set (mongodb-memory-server), which downloads a `mongod` binary on the first run. On Linux distributions without an official MongoDB build (such as Arch), set:
 
