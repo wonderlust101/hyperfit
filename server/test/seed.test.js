@@ -46,15 +46,27 @@ describe('assertLocalUri', () => {
     it.each([
         'mongodb://localhost:27017/?directConnection=true',
         'mongodb://127.0.0.1:27017',
-        'mongodb://mongo:27017/?replicaSet=rs0',
     ])('accepts %s', (uri) => {
         expect(() => assertLocalUri(uri)).not.toThrow();
+    });
+
+    it('accepts the compose host mongo inside a container', () => {
+        expect(() => assertLocalUri('mongodb://mongo:27017/?replicaSet=rs0', { inContainer: true })).not.toThrow();
+    });
+
+    // Outside a container, a DNS search domain could turn `mongo` into a remote mongo.<company>.
+    it('refuses the compose host mongo outside a container', () => {
+        expect(() => assertLocalUri('mongodb://mongo:27017/?replicaSet=rs0', { inContainer: false }))
+            .toThrow('Refusing to seed a non-local database');
     });
 
     it.each([
         'mongodb+srv://cluster0.example.mongodb.net/x',
         'mongodb://db.example.com:27017',
         'mongodb://localhost.example.com:27017',
+        'mongodb+srv://localhost/x',
+        'mongodb://localhost:27017/?proxyHost=db.example.com',
+        'mongodb://localhost:27017/?PROXYHOST=db.example.com',
     ])('refuses %s', (uri) => {
         expect(() => assertLocalUri(uri)).toThrow('Refusing to seed a non-local database');
     });

@@ -12,7 +12,12 @@ describe('connectToServer', () => {
 
     afterEach(async () => {
         await closeConnection();
-        process.env.MONGODB_URI = savedUri;
+
+        // Assigning undefined would store the string "undefined".
+        if (savedUri === undefined)
+            delete process.env.MONGODB_URI;
+        else
+            process.env.MONGODB_URI = savedUri;
     });
 
     afterAll(async () => {

@@ -1,4 +1,4 @@
-# Development image: dependencies only. The source is bind-mounted by compose.yaml.
+# Development image: dependencies only. compose.yaml bind-mounts the source folders over it.
 FROM node:26-alpine
 
 RUN mkdir -p /app && chown node:node /app
